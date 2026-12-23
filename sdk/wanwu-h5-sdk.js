@@ -20,7 +20,10 @@
     for (var i = scripts.length - 1; i >= 0; i--) {
       var src = scripts[i].src || '';
       if (src.indexOf('wanwu-h5-sdk') !== -1) {
-        return src.replace(/\/sdk\/[^/]+(\?.*)?$/, '').replace(/\/[^/]+(\?.*)?$/, '');
+        try {
+          var u = new URL(src, window.location.href);
+          return u.origin + u.pathname.replace(/\/sdk\/[^/]+$/, '').replace(/\/$/, '');
+        } catch (e) {}
       }
     }
     return window.location.origin;
