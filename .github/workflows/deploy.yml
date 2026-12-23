@@ -75,7 +75,7 @@ jobs:
 
             # Write dedicated vhost using existing Certbot certificate if present.
             nginx_site="/etc/nginx/sites-available/${SITE_DOMAIN}"
-            if [ -f "$CERT_FULL" ] && [ -f "$CERT_KEY" ]; then
+            if sudo test -f "$CERT_FULL" && sudo test -f "$CERT_KEY"; then
               printf '%s\n' \
                 'server {' \
                 '    listen 80;' \
