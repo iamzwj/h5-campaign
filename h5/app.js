@@ -154,7 +154,10 @@
     $('heroCtaBtn').textContent = ip.cta;
     $('heroCtaBtn').onclick = function () { switchTab(ip.gotoTab); };
     document.querySelectorAll('.ip-card').forEach(function (c) {
-      c.classList.toggle('is-active', c.getAttribute('data-ip') === state.activeIp);
+      var active = c.getAttribute('data-ip') === state.activeIp;
+      c.classList.toggle('is-active', active);
+      var st = c.querySelector('.ip-status');
+      if (st) st.textContent = active ? '当前' : '切换';
     });
   }
 

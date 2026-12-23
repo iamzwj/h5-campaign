@@ -270,45 +270,99 @@ body {
 .sec-head h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
 .sec-note { font-size: 11.5px; color: var(--mute); font-weight: 500; }
 
-/* 三大 IP 小卡 */
+/* 三大 IP 瓷片区（商业级渐变瓷片 + 立体角标 + 柔光装饰） */
 .ip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
 .ip-card {
+  position: relative;
+  overflow: hidden;
   text-align: left;
-  background: var(--card);
-  border: 1.5px solid var(--line);
-  border-radius: 16px;
-  padding: 12px 10px 11px;
+  border: 1.5px solid rgba(141, 194, 31, 0.22);
+  border-radius: 18px;
+  padding: 13px 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.18s ease;
+  background: linear-gradient(155deg, #FFFFFF 0%, #F3F8E4 100%);
+  box-shadow: 0 6px 16px -6px rgba(58, 84, 9, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
-.ip-card:active { transform: scale(0.98); }
+.ip-card[data-ip="bianmin"] {
+  background: linear-gradient(155deg, #FBFDF4 0%, #E7F2C4 100%);
+}
+.ip-card[data-ip="senior"] {
+  border-color: rgba(84, 176, 80, 0.24);
+  background: linear-gradient(155deg, #F5FBF5 0%, #D9F0D7 100%);
+}
+.ip-card[data-ip="cloud"] {
+  border-color: rgba(141, 194, 31, 0.28);
+  background: linear-gradient(155deg, #FCFDF0 0%, #EEF4B8 100%);
+}
+.ip-card::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -20px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%);
+  pointer-events: none;
+}
+.ip-card:hover { transform: translateY(-2px); }
+.ip-card:active { transform: scale(0.97); }
 .ip-card.is-active {
-  border-color: var(--primary);
-  box-shadow: 0 8px 20px -6px var(--primary-ring);
-  background: linear-gradient(180deg, var(--primary-soft) 0%, #FFFFFF 65%);
+  border-color: #8DC21F;
+  box-shadow: 0 12px 24px -8px rgba(106, 154, 18, 0.42), 0 0 0 2px rgba(141, 194, 31, 0.22);
+}
+.ip-status {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #6E7667;
+}
+.ip-card.is-active .ip-status {
+  background: #8DC21F;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(91, 130, 15, 0.3);
 }
 .ip-ico {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 5px;
+  color: #fff;
+  box-shadow: 0 6px 14px -4px rgba(58, 84, 9, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
-.ip-ico.blue { background: #F0F7DF; color: #5B820F; }
-.ip-ico.teal { background: #EBF7EA; color: #3F913B; }
-.ip-ico.amber { background: #F4F8E6; color: #7A9E12; }
-.ip-name { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
-.ip-when { font-size: 10.5px; font-weight: 700; color: #5B820F; }
-.ip-card[data-ip="senior"] .ip-when { color: #3F913B; }
-.ip-card[data-ip="cloud"] .ip-when { color: #7A9E12; }
-.ip-desc { font-size: 10px; color: var(--mute); line-height: 1.3; margin-top: 1px; }
+.ip-ico.blue { background: linear-gradient(135deg, #9ACD28 0%, #6FA014 100%); }
+.ip-ico.teal { background: linear-gradient(135deg, #63C15F 0%, #3F913B 100%); }
+.ip-ico.amber { background: linear-gradient(135deg, #C0D64C 0%, #87AA15 100%); }
+.ip-name { font-size: 13px; font-weight: 900; color: #1F2617; line-height: 1.2; letter-spacing: -0.01em; position: relative; z-index: 1; }
+.ip-when {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #46660B;
+  background: rgba(255, 255, 255, 0.76);
+  padding: 2px 6px;
+  border-radius: 999px;
+  margin-top: 2px;
+  position: relative;
+  z-index: 1;
+}
+.ip-card[data-ip="senior"] .ip-when { color: #2D6E2A; }
+.ip-card[data-ip="cloud"] .ip-when { color: #546F0D; }
+.ip-desc { font-size: 10px; color: #57634C; line-height: 1.3; margin-top: 1px; position: relative; z-index: 1; }
 
 /* 通用卡片 */
 .card {
@@ -350,32 +404,36 @@ body {
 .btn-soft { background: #F1F5F9; color: var(--ink-2); }
 .btn-row { display: flex; gap: 9px; margin-top: 12px; }
 
-/* 7日签到 */
+/* 7日签到瓷片 */
 .checkin-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .day-cell {
-  background: #F6F8FC;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 9px 2px 7px;
+  background: linear-gradient(180deg, #F8FAF3 0%, #EEF4E2 100%);
+  border: 1px solid rgba(141, 194, 31, 0.22);
+  border-radius: 13px;
+  padding: 10px 2px 8px;
   text-align: center;
   font-size: 10px;
-  font-weight: 600;
-  color: var(--mute);
+  font-weight: 700;
+  color: #6E7667;
   transition: all 0.2s ease;
 }
 .day-cell strong {
   display: block;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  color: #3A5409;
   font-variant-numeric: tabular-nums;
-  margin-bottom: 2px;
+  margin-bottom: 3px;
+}
+.day-cell:last-child:not(.done) {
+  background: linear-gradient(180deg, #F9FBE7 0%, #E3F0A8 100%);
+  border-color: rgba(141, 194, 31, 0.5);
 }
 .day-cell.done {
-  background: linear-gradient(180deg, #8DC21F 0%, #6A9A12 100%);
+  background: linear-gradient(180deg, #9ACD28 0%, #6A9A12 100%);
   border-color: transparent;
   color: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 5px 12px -3px rgba(141, 194, 31, 0.40);
+  box-shadow: 0 6px 14px -4px rgba(106, 154, 18, 0.45);
 }
 .day-cell.done strong { color: #fff; }
 
