@@ -74,29 +74,28 @@ jobs:
             # Create Nginx vhost only if it does not exist yet (keeps existing TLS config intact).
             nginx_site="/etc/nginx/sites-available/${SITE_DOMAIN}"
             if [ ! -f "$nginx_site" ]; then
-              sudo tee "$nginx_site" >/dev/null <<'NGINX'
-server {
-    listen 80;
-    server_name h5.17design.fun;
-
-    root /var/www/h5.17design.fun;
-    index index.html;
-
-    location /sdk/ {
-        add_header Access-Control-Allow-Origin * always;
-        add_header Cache-Control "public, max-age=300";
-    }
-
-    location /h5/ {
-        add_header X-Frame-Options "" always;
-        add_header Cache-Control "no-cache";
-    }
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-}
-NGINX
+              printf '%s\n' \
+                'server {' \
+                '    listen 80;' \
+                '    server_name h5.17design.fun;' \
+                '' \
+                '    root /var/www/h5.17design.fun;' \
+                '    index index.html;' \
+                '' \
+                '    location /sdk/ {' \
+                '        add_header Access-Control-Allow-Origin * always;' \
+                '        add_header Cache-Control "public, max-age=300";' \
+                '    }' \
+                '' \
+                '    location /h5/ {' \
+                '        add_header X-Frame-Options "" always;' \
+                '        add_header Cache-Control "no-cache";' \
+                '    }' \
+                '' \
+                '    location / {' \
+                '        try_files $uri $uri/ =404;' \
+                '    }' \
+                '}' | sudo tee "$nginx_site" >/dev/null
               sudo ln -sf "$nginx_site" "/etc/nginx/sites-enabled/${SITE_DOMAIN}"
             fi
 
