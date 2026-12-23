@@ -6,7 +6,7 @@
   var instanceId = params.get('instanceId') || 'standalone';
   var activityId = params.get('activityId') || 'S01-2026-12-bianmin';
   var channelCode = params.get('channelCode') || 'standalone';
-  var communityParam = params.get('communityId') || '';
+  var communityParam = params.get('communityId') || '成都 · 万科城臻园';
   var primaryParam = params.get('primary') || '';
   var brandNameParam = params.get('brandName') || '';
   var hostOpenId = params.get('hostOpenId') || '';
@@ -14,19 +14,50 @@
   var mockIsOwnerParam = params.get('mockIsOwner');
 
   var activity = (window.WW_ACTIVITIES && window.WW_ACTIVITIES[activityId]) || window.WW_ACTIVITIES['S01-2026-12-bianmin'];
-  var STORAGE_KEY = 'ww_demo_state_' + activity.id;
+  var STORAGE_KEY = 'ww_merged_demo_v2';
 
-  // 通信桥：向宿主 SDK 发事件
+  var IP_DATA = {
+    bianmin: {
+      cls: '',
+      badge: '每月第 2 周周六 · 固定 IP',
+      title: '幸福社区 · 便民服务日',
+      desc: '免费磨刀 / 贴膜 / 洗地垫破冰，现场体验住这儿·家服透明拆洗与研选家免费入户检测',
+      date: '2026年12月12日（周六）14:00–17:00',
+      locSuffix: '联合门店广场',
+      cta: '去三步动线',
+      gotoTab: 'flow'
+    },
+    senior: {
+      cls: 'ip-senior',
+      badge: '每月 19 日 · 适老关爱专场',
+      title: '银龄暖心日 · 贴心守护',
+      desc: '大字适老签到、健康讲座报名、助餐助浴与适老检测预约（子女也可代操作）',
+      date: '2026年12月19日（周六）09:30–11:30',
+      locSuffix: '社区党群服务中心',
+      cta: '去口碑分享',
+      gotoTab: 'share'
+    },
+    cloud: {
+      cls: 'ip-cloud',
+      badge: '每月 28 日 · 权益峰值日',
+      title: '云朵福利日 · 福利加倍拿',
+      desc: '模拟口径 10 云朵 = 1 元 · 7 日递增签到 · 大转盘抽奖与限时秒杀',
+      date: '2026年12月28日（周一）20:00 开抢',
+      locSuffix: '云朵商城主会场',
+      cta: '抽大转盘',
+      gotoTab: 'home'
+    }
+  };
+
   function notifyHost(type, payload) {
-    var msg = {
-      source: MSG_SOURCE,
-      protocol: '1.0',
-      instanceId: instanceId,
-      type: type,
-      payload: payload || {}
-    };
     if (window.parent && window.parent !== window) {
-      window.parent.postMessage(msg, '*');
+      window.parent.postMessage({
+        source: MSG_SOURCE,
+        protocol: '1.0',
+        instanceId: instanceId,
+        type: type,
+        payload: payload || {}
+      }, '*');
     }
   }
 
@@ -35,10 +66,20 @@
       loggedIn: false,
       nickname: '',
       isOwner: false,
-      cloudBalance: 30, // 模拟初始云朵
+      community: communityParam || '成都 · 万科城臻园',
+      activeIp: activityId.indexOf('S02') === 0 ? 'cloud' : 'bianmin',
+      cloudBalance: 120,
       checkinDays: 0,
       checkedToday: false,
-      rewards: []
+      selectedFree: '免费磨刀',
+      selectedBiz: '住这儿·家服清洗',
+      step1Done: false,
+      step2Done: false,
+      step3Done: false,
+      proofDone: false,
+      wheelRecords: [],
+      coupons: [],
+      orders: []
     };
   }
 
@@ -53,19 +94,14 @@
   }
 
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   var state = loadState();
   var pendingAction = null;
   var spinning = false;
   var currentAngle = 0;
-  var selectedService = null;
-  var selectedSlot = '';
 
-  // DOM 快捷
   var $ = function (id) { return document.getElementById(id); };
   var toastTimer = null;
   function showToast(text) {
@@ -76,12 +112,9 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
 
-  function applyTheme(theme) {
-    var primary = (theme && theme.primary) || primaryParam || activity.primaryColor || '#0B57D0';
-    document.documentElement.style.setProperty('--primary', primary);
-    document.documentElement.style.setProperty('--primary-soft', hexToSoft(primary));
-    var brand = (theme && theme.brandName) || brandNameParam || '万物云 · 社区服务';
-    $('brandBadge').textContent = brand;
+  function nowTime() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   }
 
   function hexToSoft(hex) {
@@ -92,23 +125,54 @@
     return 'rgba(' + r + ',' + g + ',' + b + ',0.11)';
   }
 
-  function renderHeader() {
-    $('activityBadge').textContent = activity.badge;
-    $('activityTitle').textContent = activity.title;
-    $('activitySubtitle').textContent = activity.subtitle;
-    $('communityLabel').textContent = '📍 ' + (communityParam || activity.communityDefault);
-    $('channelLabel').textContent = '渠道: ' + channelCode;
-    $('wheelCostLabel').textContent = activity.wheelCost;
-    $('spinBtn').innerHTML = '抽奖<br/><small>-' + activity.wheelCost + '云朵</small>';
+  function applyTheme(theme) {
+    var primary = (theme && theme.primary) || primaryParam || activity.primaryColor || '#0B57D0';
+    document.documentElement.style.setProperty('--primary', primary);
+    document.documentElement.style.setProperty('--primary-soft', hexToSoft(primary));
+    $('brandTitle').textContent = (theme && theme.brandName) || brandNameParam || '幸福社区';
   }
 
-  function renderStats() {
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+    });
+    document.querySelectorAll('.tab-panel').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'panel-' + tab);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderIp() {
+    var ip = IP_DATA[state.activeIp] || IP_DATA.bianmin;
+    var hero = $('heroIpCard');
+    hero.className = 'hero-ip ' + ip.cls;
+    $('heroIpBadge').textContent = ip.badge;
+    $('heroIpTitle').textContent = ip.title;
+    $('heroIpDesc').textContent = ip.desc;
+    $('heroIpDate').textContent = ip.date;
+    $('heroIpLoc').textContent = state.community + ' · ' + ip.locSuffix + ' · 渠道: ' + channelCode;
+    $('heroCtaBtn').textContent = ip.cta;
+    $('heroCtaBtn').onclick = function () { switchTab(ip.gotoTab); };
+    document.querySelectorAll('.ip-card').forEach(function (c) {
+      c.classList.toggle('is-active', c.getAttribute('data-ip') === state.activeIp);
+    });
+  }
+
+  function renderHeaderAndMine() {
+    $('communitySelect').value = state.community;
+    $('mineCommunity').textContent = state.community;
+    $('topCloudBalance').textContent = state.loggedIn ? state.cloudBalance : '--';
+    $('mineCloudBalance').textContent = state.loggedIn ? state.cloudBalance : '--';
     $('userChip').textContent = state.loggedIn
-      ? (state.nickname || '已登录用户') + (state.isOwner ? ' · 业主' : ' · 访客')
+      ? (state.nickname + (state.isOwner ? ' · 业主' : ' · 访客'))
       : '未登录 · 去授权';
-    $('cloudBalance').textContent = state.loggedIn ? state.cloudBalance : '--';
-    $('identityLabel').textContent = state.loggedIn ? (state.isOwner ? '已绑房业主' : '外部访客') : '未识别';
-    $('rewardCount').textContent = state.rewards.length;
+    $('mineIdentityChip').textContent = state.loggedIn
+      ? (state.isOwner ? '已绑房业主' : '外部访客')
+      : '未授权';
+
+    $('aiCopyBox').textContent =
+      '今天在「' + state.community + '」参加了幸福社区·便民服务日！体验了【' +
+      state.selectedFree + '】，还领到了半价洗油烟机券和云朵积分，邻居们快冲～ #幸福社区 #便民服务日';
   }
 
   function renderCheckin() {
@@ -120,90 +184,80 @@
       cell.innerHTML = '<strong>+' + val + '</strong><span>D' + (idx + 1) + '</span>';
       grid.appendChild(cell);
     });
-    var btn = $('checkinBtn');
-    if (state.checkedToday) {
-      btn.textContent = '今日已签到';
-      btn.disabled = true;
+    $('checkinBtn').textContent = state.checkedToday ? '今日已签到' : '立即签到';
+    $('checkinBtn').disabled = state.checkedToday;
+  }
+
+  function renderFlow() {
+    var doneCount = (state.step1Done ? 1 : 0) + (state.step2Done ? 1 : 0) + (state.step3Done ? 1 : 0);
+    $('flowProgressText').textContent = '已完成 ' + doneCount + ' / 3 步';
+    $('flowProgressBar').style.width = Math.round((doneCount / 3) * 100) + '%';
+
+    // Step 1
+    var c1 = $('stepCard1'), b1 = $('stepBadge1'), btn1 = $('btnStep1');
+    c1.className = 'step-card ' + (state.step1Done ? 'is-done' : 'is-current');
+    b1.textContent = state.step1Done ? '已签到领卡' : '待完成';
+    btn1.textContent = state.step1Done ? '已领取：' + state.selectedFree + '体验卡' : '签到并领取便民体验卡';
+    btn1.disabled = state.step1Done;
+
+    // Step 2
+    var c2 = $('stepCard2'), b2 = $('stepBadge2'), btn2 = $('btnStep2');
+    if (state.step2Done) {
+      c2.className = 'step-card is-done'; b2.textContent = '已领券+50云朵'; btn2.textContent = '已完成发帖核准'; btn2.disabled = true; btn2.className = 'step-btn';
+    } else if (state.step1Done) {
+      c2.className = 'step-card is-current'; b2.textContent = '待发布'; btn2.textContent = '模拟发帖并核准领券'; btn2.disabled = false; btn2.className = 'step-btn';
     } else {
-      btn.textContent = '立即签到';
-      btn.disabled = false;
+      c2.className = 'step-card is-locked'; b2.textContent = '完成第 1 步开启'; btn2.textContent = '模拟发帖并核准领券'; btn2.disabled = true; btn2.className = 'step-btn locked';
     }
+
+    // Step 3
+    var c3 = $('stepCard3'), b3 = $('stepBadge3'), btn3 = $('btnStep3');
+    if (state.step3Done) {
+      c3.className = 'step-card is-done'; b3.textContent = '已打卡+6云朵'; btn3.textContent = '已完成展位打卡'; btn3.disabled = true; btn3.className = 'step-btn';
+    } else if (state.step2Done) {
+      c3.className = 'step-card is-current'; b3.textContent = '可打卡'; btn3.textContent = '展位打卡（送 6 云朵）'; btn3.disabled = false; btn3.className = 'step-btn';
+    } else {
+      c3.className = 'step-card is-locked'; b3.textContent = '完成第 2 步开启'; btn3.textContent = '展位打卡（送 6 云朵）'; btn3.disabled = true; btn3.className = 'step-btn locked';
+    }
+
+    $('proofStatus').textContent = state.proofDone ? '状态：已核准通过（+50 云朵已入账）' : '状态：待提交';
+    $('submitProofBtn').disabled = state.proofDone;
+    $('submitProofBtn').textContent = state.proofDone ? '已完成核准领奖' : '上传截图并核准（+50云朵）';
   }
 
-  function renderServices() {
-    var wrap = $('serviceList');
-    wrap.innerHTML = '';
-    activity.services.forEach(function (svc) {
-      var row = document.createElement('div');
-      row.className = 'service-item';
-      row.innerHTML =
-        '<div><h3>' + svc.name + '<span class="service-tag">' + svc.tag + '</span></h3>' +
-        '<p class="muted">' + svc.desc + '</p></div>' +
-        '<button type="button" class="btn btn-primary btn-sm">去预约</button>';
-      row.querySelector('button').onclick = function () {
-        requireAuth(function () { openBooking(svc); });
-      };
-      wrap.appendChild(row);
-    });
-  }
-
-  function renderRewards() {
-    var wrap = $('rewardsList');
-    if (!state.rewards.length) {
-      wrap.innerHTML = '<div class="empty">暂无记录，快去签到或抽奖试试吧</div>';
+  function renderRecords(elId, countId, list, suffix) {
+    $(countId).textContent = list.length + ' ' + suffix;
+    var box = $(elId);
+    if (!list.length) {
+      box.innerHTML = '<div class="empty">暂无记录（仅当前浏览器模拟）</div>';
       return;
     }
-    wrap.innerHTML = '';
-    state.rewards.slice().reverse().forEach(function (r) {
-      var item = document.createElement('div');
-      item.className = 'record-item';
-      item.innerHTML =
-        '<div><strong>' + r.title + '</strong><span>' + r.desc + ' · ' + r.time + '</span></div>' +
-        '<span class="pill-soft">' + r.status + '</span>';
-      wrap.appendChild(item);
-    });
+    box.innerHTML = list.slice().reverse().map(function (r) {
+      return '<div class="record-item"><div><strong>' + r.title + '</strong><span>' + r.desc + ' · ' + r.time + '</span></div><span class="pill-soft">' + r.status + '</span></div>';
+    }).join('');
   }
 
-  function nowTimeStr() {
-    var d = new Date();
-    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0');
+  function renderAllRecords() {
+    renderRecords('wheelList', 'wheelCountBadge', state.wheelRecords, '条记录');
+    renderRecords('couponList', 'couponCountBadge', state.coupons, '张可用');
+    renderRecords('orderList', 'orderCountBadge', state.orders, '条记录');
   }
 
-  function addReward(title, desc, status) {
-    state.rewards.push({
-      id: 'rw_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-      title: title,
-      desc: desc,
-      status: status || '已入账(模拟)',
-      time: nowTimeStr()
-    });
-    saveState();
-    renderStats();
-    renderRewards();
-  }
-
-  // 绘制大转盘
   function drawWheel(angleRad) {
     var canvas = $('wheelCanvas');
     var ctx = canvas.getContext('2d');
-    var cx = canvas.width / 2;
-    var cy = canvas.height / 2;
-    var radius = cx - 8;
+    var cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 8;
     var prizes = activity.prizes;
     var slice = (Math.PI * 2) / prizes.length;
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // 外圈
     ctx.beginPath();
     ctx.arc(cx, cy, radius + 4, 0, Math.PI * 2);
     ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0B57D0';
     ctx.fill();
 
     prizes.forEach(function (p, i) {
-      var start = angleRad + i * slice;
-      var end = start + slice;
-
+      var start = angleRad + i * slice, end = start + slice;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.arc(cx, cy, radius - 2, start, end);
@@ -219,18 +273,14 @@
       ctx.rotate(start + slice / 2);
       ctx.textAlign = 'right';
       ctx.fillStyle = p.text;
-      ctx.font = 'bold 12px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText(p.label, radius - 16, 4);
+      ctx.font = 'bold 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText(p.label, radius - 14, 4);
       ctx.restore();
     });
   }
 
-  // 渐进式授权
   function requireAuth(action) {
-    if (state.loggedIn) {
-      action();
-      return;
-    }
+    if (state.loggedIn) { action(); return; }
     pendingAction = action;
     $('authModal').hidden = false;
   }
@@ -240,241 +290,230 @@
     state.nickname = info.nickname || '业主用户';
     state.isOwner = Boolean(info.isOwner);
     saveState();
-    renderStats();
-    notifyHost('login', { isNewUser: false, community: communityParam || activity.communityDefault, authType: info.authType || 'mock_phone' });
+    renderHeaderAndMine();
+    notifyHost('login', { isNewUser: false, community: state.community, authType: info.authType || 'mock_phone' });
     notifyHost('identity', { isOwner: state.isOwner, identityType: state.isOwner ? 'owner' : 'guest', level: state.isOwner ? 'L2' : 'L0' });
     notifyHost('track', { event: 'login_success', authType: info.authType || 'mock_phone', isOwner: state.isOwner });
   }
 
-  // 签到
-  $('checkinBtn').onclick = function () {
-    requireAuth(function () {
-      if (state.checkedToday) return;
-      var idx = state.checkinDays % activity.checkinRewards.length;
-      var reward = activity.checkinRewards[idx];
-      state.checkinDays = Math.min(state.checkinDays + 1, activity.checkinRewards.length);
-      state.checkedToday = true;
-      state.cloudBalance += reward;
-      addReward('签到奖励 +' + reward + ' 云朵', '第 ' + state.checkinDays + ' 天递增签到', '已入账(模拟)');
-      renderCheckin();
-      showToast('签到成功！+' + reward + ' 云朵（模拟）');
-      notifyHost('reward', { rewardType: 'cloud', rewardName: reward + ' 云朵', source: 'checkin', status: 'success' });
-      notifyHost('track', { event: 'tool_complete', toolType: 'checkin', amount: reward });
-    });
+  // 事件绑定
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.onclick = function () { switchTab(b.getAttribute('data-tab')); };
+  });
+  $('topCloudBtn').onclick = function () { switchTab('mine'); };
+  $('communitySelect').onchange = function (e) {
+    state.community = e.target.value;
+    saveState();
+    renderIp();
+    renderHeaderAndMine();
+    notifyHost('track', { event: 'community_switch', communityId: state.community });
   };
-
-  // 大转盘抽奖
-  function pickPrizeIndex() {
-    var prizes = activity.prizes;
-    var total = prizes.reduce(function (acc, p) { return acc + (p.weight || 1); }, 0);
-    var r = Math.random() * total;
-    var sum = 0;
-    for (var i = 0; i < prizes.length; i++) {
-      sum += prizes[i].weight || 1;
-      if (r <= sum) return i;
-    }
-    return 0;
-  }
-
-  $('spinBtn').onclick = function () {
-    requireAuth(function () {
-      if (spinning) return;
-      if (state.cloudBalance < activity.wheelCost) {
-        showToast('云朵不足，先签到领云朵吧');
-        return;
-      }
-      spinning = true;
-      $('spinBtn').disabled = true;
-      $('spinStatus').textContent = '抽奖中...';
-      state.cloudBalance -= activity.wheelCost;
+  document.querySelectorAll('.ip-card').forEach(function (c) {
+    c.onclick = function () {
+      state.activeIp = c.getAttribute('data-ip');
       saveState();
-      renderStats();
-
-      var prizeIdx = pickPrizeIndex();
-      var prize = activity.prizes[prizeIdx];
-      var slice = (Math.PI * 2) / activity.prizes.length;
-      // 指针在顶部 (-PI/2)
-      var targetStop = -Math.PI / 2 - (prizeIdx * slice + slice / 2);
-      var startAngle = currentAngle;
-      var delta = (Math.PI * 2 * 6) + ((targetStop - startAngle) % (Math.PI * 2));
-      if (delta < Math.PI * 2 * 5) delta += Math.PI * 2;
-      var duration = 3200;
-      var startTime = performance.now();
-
-      notifyHost('track', { event: 'tool_start', toolType: 'wheel' });
-
-      function animate(now) {
-        var t = Math.min((now - startTime) / duration, 1);
-        var ease = 1 - Math.pow(1 - t, 3);
-        currentAngle = startAngle + delta * ease;
-        drawWheel(currentAngle);
-        if (t < 1) {
-          requestAnimationFrame(animate);
-          return;
-        }
-        spinning = false;
-        $('spinBtn').disabled = false;
-        $('spinStatus').textContent = '可参与';
-
-        if (prize.type === 'cloud') {
-          state.cloudBalance += prize.amount;
-          addReward(prize.label, '大转盘抽中', '已入账(模拟)');
-          showToast('恭喜抽中 ' + prize.label + '！');
-        } else if (prize.type === 'coupon' || prize.type === 'service') {
-          addReward(prize.label, prize.desc || '权益已模拟发放', '待核销(模拟)');
-          showToast('恭喜抽中：' + prize.label);
-          notifyHost('coupon', { couponId: prize.id, action: 'claim', status: 'success' });
-        } else {
-          showToast('差一点就中啦，下次再试试');
-        }
-        saveState();
-        renderStats();
-        notifyHost('reward', { rewardType: prize.type, rewardName: prize.label, source: 'wheel', status: 'success' });
-      }
-      requestAnimationFrame(animate);
-    });
-  };
-
-  // 预约弹窗
-  function openBooking(svc) {
-    selectedService = svc;
-    selectedSlot = svc.slots[0] || '';
-    $('bookTitle').textContent = '预约：' + svc.name;
-    $('bookDesc').textContent = svc.desc;
-    var sg = $('slotGroup');
-    sg.innerHTML = '';
-    svc.slots.forEach(function (slot, i) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'slot-btn' + (i === 0 ? ' active' : '');
-      b.textContent = slot;
-      b.onclick = function () {
-        selectedSlot = slot;
-        sg.querySelectorAll('.slot-btn').forEach(function (el) { el.classList.remove('active'); });
-        b.classList.add('active');
-      };
-      sg.appendChild(b);
-    });
-    $('bookModal').hidden = false;
-  }
-
-  $('bookCancelBtn').onclick = function () { $('bookModal').hidden = true; };
-  $('bookConfirmBtn').onclick = function () {
-    if (!selectedService) return;
-    $('bookModal').hidden = true;
-    addReward('预约：' + selectedService.name, '时段：' + selectedSlot + '（模拟工单）', '已预约(模拟)');
-    showToast('预约成功！已模拟写入排期');
-    notifyHost('lead', { leadType: 'booking', serviceName: selectedService.name, slot: selectedSlot, status: 'submitted' });
-    notifyHost('track', { event: 'booking_submit', skuId: selectedService.id });
-  };
-
-  // 分享按钮
-  $('shareBtn').onclick = function () {
-    showToast('已触发分享事件（已通知宿主）');
-    notifyHost('share', { scene: 'neighbor', activityId: activity.id });
-    notifyHost('track', { event: 'share_click', scene: 'neighbor' });
-  };
-
-  // 授权弹窗事件
-  $('userChip').onclick = function () {
-    if (state.loggedIn) {
-      showToast('当前已登录：' + state.nickname);
-      return;
-    }
-    $('authModal').hidden = false;
-  };
-  $('authCancelBtn').onclick = function () {
-    pendingAction = null;
-    $('authModal').hidden = true;
-  };
-  $('authConfirmBtn').onclick = function () {
-    if (!$('privacyCheck').checked) {
-      showToast('请先勾选同意演示隐私说明');
-      return;
-    }
-    var phone = ($('phoneInput').value || '13800138000').trim();
-    var masked = phone.length >= 7 ? phone.slice(0, 3) + '****' + phone.slice(-4) : '演示用户';
-    completeLogin({
-      nickname: masked,
-      isOwner: $('mockOwnerCheck').checked,
-      authType: 'mock_phone'
-    });
-    $('authModal').hidden = true;
-    showToast('授权成功，欢迎参与！');
-    if (pendingAction) {
-      var fn = pendingAction;
-      pendingAction = null;
-      fn();
-    }
-  };
-
-  // 重置演示数据
-  $('resetDemoBtn').onclick = function () {
-    localStorage.removeItem(STORAGE_KEY);
-    state = defaultState();
-    renderStats();
-    renderCheckin();
-    renderRewards();
-    showToast('已重置模拟数据');
-  };
-
-  // 底部 Tab
-  document.querySelectorAll('.tab-btn').forEach(function (btn) {
-    btn.onclick = function () {
-      var tab = btn.getAttribute('data-tab');
-      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
-      document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      $('panel-' + tab).classList.add('active');
+      renderIp();
+      notifyHost('track', { event: 'ip_switch', ip: state.activeIp });
     };
   });
 
-  // 监听来自宿主 SDK 的消息（init / update / openLogin）
+  // 7日签到
+  $('checkinBtn').onclick = function () {
+    requireAuth(function () {
+      if (state.checkedToday) return;
+      var reward = activity.checkinRewards[state.checkinDays % activity.checkinRewards.length];
+      state.checkinDays = Math.min(state.checkinDays + 1, activity.checkinRewards.length);
+      state.checkedToday = true;
+      state.cloudBalance += reward;
+      state.wheelRecords.push({ title: '签到奖励 +' + reward + ' 云朵', desc: '第 ' + state.checkinDays + ' 天递增签到', status: '已入账', time: nowTime() });
+      saveState(); renderHeaderAndMine(); renderCheckin(); renderAllRecords();
+      showToast('签到成功！+' + reward + ' 云朵');
+      notifyHost('reward', { rewardType: 'cloud', rewardName: reward + ' 云朵', source: 'checkin', status: 'success' });
+    });
+  };
+
+  // 大转盘
+  $('spinBtn').onclick = function () {
+    requireAuth(function () {
+      if (spinning) return;
+      if (state.cloudBalance < activity.wheelCost) { showToast('云朵不足，先去签到或完成任务吧'); return; }
+      spinning = true; $('spinBtn').disabled = true; $('spinStatus').textContent = '抽奖中...';
+      state.cloudBalance -= activity.wheelCost; saveState(); renderHeaderAndMine();
+
+      var prizes = activity.prizes;
+      var total = prizes.reduce(function (a, p) { return a + (p.weight || 1); }, 0);
+      var r = Math.random() * total, sum = 0, idx = 0;
+      for (var i = 0; i < prizes.length; i++) { sum += prizes[i].weight || 1; if (r <= sum) { idx = i; break; } }
+      var prize = prizes[idx];
+      var slice = (Math.PI * 2) / prizes.length;
+      var targetStop = -Math.PI / 2 - (idx * slice + slice / 2);
+      var startAngle = currentAngle;
+      var delta = (Math.PI * 2 * 6) + ((targetStop - startAngle) % (Math.PI * 2));
+      if (delta < Math.PI * 2 * 5) delta += Math.PI * 2;
+      var t0 = performance.now();
+
+      function frame(now) {
+        var t = Math.min((now - t0) / 3000, 1);
+        currentAngle = startAngle + delta * (1 - Math.pow(1 - t, 3));
+        drawWheel(currentAngle);
+        if (t < 1) { requestAnimationFrame(frame); return; }
+        spinning = false; $('spinBtn').disabled = false; $('spinStatus').textContent = '可参与';
+
+        if (prize.type === 'cloud') {
+          state.cloudBalance += prize.amount;
+          state.wheelRecords.push({ title: prize.label, desc: '大转盘抽中', status: '已入账', time: nowTime() });
+          showToast('恭喜抽中 ' + prize.label + '！');
+        } else if (prize.type === 'coupon' || prize.type === 'service') {
+          state.wheelRecords.push({ title: prize.label, desc: '大转盘抽中', status: '已发券', time: nowTime() });
+          state.coupons.push({ title: prize.label, desc: prize.desc || '服务权益', status: '待核销', time: nowTime() });
+          showToast('恭喜抽中：' + prize.label);
+          notifyHost('coupon', { couponId: prize.id, action: 'claim', status: 'success' });
+        } else {
+          showToast('差一点就中啦，再试一次～');
+        }
+        saveState(); renderHeaderAndMine(); renderAllRecords();
+        notifyHost('reward', { rewardType: prize.type, rewardName: prize.label, source: 'wheel', status: 'success' });
+      }
+      requestAnimationFrame(frame);
+    });
+  };
+
+  // 三步动线选项
+  document.querySelectorAll('#freeOptGrid .opt').forEach(function (b) {
+    b.onclick = function () {
+      state.selectedFree = b.getAttribute('data-free');
+      document.querySelectorAll('#freeOptGrid .opt').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      saveState(); renderHeaderAndMine();
+    };
+  });
+  document.querySelectorAll('#bizOptGrid .opt').forEach(function (b) {
+    b.onclick = function () {
+      state.selectedBiz = b.getAttribute('data-biz');
+      document.querySelectorAll('#bizOptGrid .opt').forEach(function (x) { x.classList.remove('active', 'teal'); });
+      b.classList.add('active', 'teal');
+      saveState();
+    };
+  });
+
+  // Step 1
+  $('btnStep1').onclick = function () {
+    requireAuth(function () {
+      if (state.step1Done) return;
+      state.step1Done = true;
+      state.coupons.push({ title: state.selectedFree + '体验卡', desc: state.community + ' · 现场凭证', status: '待核销', time: nowTime() });
+      saveState(); renderFlow(); renderAllRecords();
+      showToast('签到成功！体验卡已入账「我的」');
+      notifyHost('coupon', { couponId: 'exp_card', name: state.selectedFree + '体验卡', action: 'claim', status: 'success' });
+    });
+  };
+
+  // Step 2
+  $('btnStep2').onclick = function () {
+    requireAuth(function () {
+      if (!state.step1Done || state.step2Done) return;
+      state.step2Done = true;
+      state.cloudBalance += 50;
+      state.coupons.push({ title: '半价清洗油烟机券', desc: '小红书/抖音发帖核准奖励', status: '待核销', time: nowTime() });
+      saveState(); renderHeaderAndMine(); renderFlow(); renderAllRecords();
+      showToast('核准通过！半价券 + 50 云朵已入账');
+      notifyHost('reward', { rewardType: 'coupon+cloud', rewardName: '半价洗油烟机券+50云朵', source: 'step2_post', status: 'success' });
+    });
+  };
+
+  // Step 3
+  $('btnStep3').onclick = function () {
+    requireAuth(function () {
+      if (!state.step2Done || state.step3Done) return;
+      var house = ($('leadHouseInput').value || '演示房号').trim();
+      state.step3Done = true;
+      state.cloudBalance += 6;
+      state.orders.push({ title: state.selectedBiz + '打卡线索', desc: state.community + ' · ' + house, status: '已回流', time: nowTime() });
+      saveState(); renderHeaderAndMine(); renderFlow(); renderAllRecords();
+      showToast('打卡成功！+6 云朵，线索已模拟回流');
+      notifyHost('lead', { leadType: 'booth_checkin', business: state.selectedBiz, community: state.community, status: 'submitted' });
+      notifyHost('reward', { rewardType: 'cloud', rewardName: '6 云朵', source: 'step3_checkin', status: 'success' });
+    });
+  };
+
+  // 口碑发帖
+  $('copyAiBtn').onclick = function () {
+    var text = $('aiCopyBox').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    showToast('已复制 AI 推荐文案');
+    notifyHost('share', { scene: 'ai_copy', activityId: activity.id });
+  };
+  $('submitProofBtn').onclick = function () {
+    requireAuth(function () {
+      if (state.proofDone) return;
+      $('proofStatus').textContent = '状态：AI 模拟核准中（约 1 秒）...';
+      setTimeout(function () {
+        state.proofDone = true;
+        state.cloudBalance += 50;
+        state.wheelRecords.push({ title: '口碑发帖奖励 +50 云朵', desc: '小红书/抖音截图核准', status: '已入账', time: nowTime() });
+        saveState(); renderHeaderAndMine(); renderFlow(); renderAllRecords();
+        showToast('核准通过！+50 云朵已入账');
+        notifyHost('reward', { rewardType: 'cloud', rewardName: '50 云朵', source: 'ugc_post', status: 'success' });
+      }, 1000);
+    });
+  };
+
+  // 授权弹窗
+  $('userChip').onclick = function () {
+    if (state.loggedIn) { showToast('已登录：' + state.nickname); return; }
+    $('authModal').hidden = false;
+  };
+  $('authCancelBtn').onclick = function () { pendingAction = null; $('authModal').hidden = true; };
+  $('authConfirmBtn').onclick = function () {
+    if (!$('privacyCheck').checked) { showToast('请先勾选演示隐私授权说明'); return; }
+    var phone = ($('phoneInput').value || '13800138000').trim();
+    var masked = phone.length >= 7 ? phone.slice(0, 3) + '****' + phone.slice(-4) : '演示用户';
+    completeLogin({ nickname: masked, isOwner: $('mockOwnerCheck').checked, authType: 'mock_phone' });
+    $('authModal').hidden = true;
+    showToast('授权成功，欢迎参与！');
+    if (pendingAction) { var fn = pendingAction; pendingAction = null; fn(); }
+  };
+
+  // 重置
+  $('resetDemoBtn').onclick = function () {
+    localStorage.removeItem(STORAGE_KEY);
+    state = defaultState();
+    renderIp(); renderHeaderAndMine(); renderCheckin(); renderFlow(); renderAllRecords();
+    showToast('已重置全部模拟数据');
+  };
+
+  // 接收宿主消息
   window.addEventListener('message', function (ev) {
     var data = ev.data;
     if (!data || data.source !== MSG_SOURCE) return;
     if (data.type === 'init' || data.type === 'update') {
       var p = data.payload || {};
-      if (p.theme) {
-        applyTheme(p.theme);
-        drawWheel(currentAngle);
-      }
-      if (p.communityId) {
-        communityParam = p.communityId;
-        renderHeader();
-      }
+      if (p.theme) { applyTheme(p.theme); drawWheel(currentAngle); }
+      if (p.communityId) { state.community = p.communityId; renderIp(); renderHeaderAndMine(); }
       if (p.hostUser && p.hostUser.openId && !state.loggedIn) {
-        completeLogin({
-          nickname: p.hostUser.nickname || '宿主免登用户',
-          isOwner: Boolean(p.hostUser.mockIsOwner),
-          authType: 'host_sso'
-        });
-        showToast('已通过宿主免登自动识别身份');
+        completeLogin({ nickname: p.hostUser.nickname || '宿主免登用户', isOwner: Boolean(p.hostUser.mockIsOwner), authType: 'host_sso' });
+        showToast('已通过宿主免登自动识别');
       }
     } else if (data.type === 'openLogin') {
       $('authModal').hidden = false;
     }
   });
 
-  // 初始化渲染
+  // 初始化
   applyTheme({});
-  renderHeader();
-  renderStats();
+  renderIp();
+  renderHeaderAndMine();
   renderCheckin();
-  renderServices();
-  renderRewards();
+  renderFlow();
+  renderAllRecords();
   drawWheel(currentAngle);
 
-  // 如果 URL 已带宿主免登参数，直接免登
   if (hostOpenId && !state.loggedIn) {
-    completeLogin({
-      nickname: hostNick || '宿主免登用户',
-      isOwner: mockIsOwnerParam !== '0',
-      authType: 'host_sso'
-    });
+    completeLogin({ nickname: hostNick || '宿主免登用户', isOwner: mockIsOwnerParam !== '0', authType: 'host_sso' });
   }
 
-  // 通知宿主 SDK：页面已就绪
-  notifyHost('ready', { activityId: activity.id, channelCode: channelCode, version: '1.0.0' });
+  notifyHost('ready', { activityId: activity.id, channelCode: channelCode, version: '2.0.0' });
   notifyHost('track', { event: 'activity_view', activityId: activity.id, channelCode: channelCode });
 })();
