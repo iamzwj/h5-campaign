@@ -246,26 +246,38 @@
   function drawWheel(angleRad) {
     var canvas = $('wheelCanvas');
     var ctx = canvas.getContext('2d');
-    var cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 8;
+    var cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 10;
     var prizes = activity.prizes;
     var slice = (Math.PI * 2) / prizes.length;
+    var primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0B57D0';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    // 外层金属感装饰环
+    var rimGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    rimGrad.addColorStop(0, primary);
+    rimGrad.addColorStop(0.5, '#1E293B');
+    rimGrad.addColorStop(1, primary);
     ctx.beginPath();
-    ctx.arc(cx, cy, radius + 4, 0, Math.PI * 2);
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0B57D0';
+    ctx.arc(cx, cy, radius + 9, 0, Math.PI * 2);
+    ctx.fillStyle = rimGrad;
+    ctx.fill();
+
+    // 内圈白边
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFFFFF';
     ctx.fill();
 
     prizes.forEach(function (p, i) {
       var start = angleRad + i * slice, end = start + slice;
       ctx.beginPath();
       ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, radius - 2, start, end);
+      ctx.arc(cx, cy, radius - 3, start, end);
       ctx.closePath();
       ctx.fillStyle = p.color;
       ctx.fill();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       ctx.save();
@@ -273,10 +285,21 @@
       ctx.rotate(start + slice / 2);
       ctx.textAlign = 'right';
       ctx.fillStyle = p.text;
-      ctx.font = 'bold 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText(p.label, radius - 14, 4);
+      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      ctx.fillText(p.label, radius - 22, 5);
       ctx.restore();
     });
+
+    // 外环灯珠点缀
+    for (var d = 0; d < 18; d++) {
+      var a = (Math.PI * 2 * d) / 18;
+      var lx = cx + Math.cos(a) * (radius + 4);
+      var ly = cy + Math.sin(a) * (radius + 4);
+      ctx.beginPath();
+      ctx.arc(lx, ly, 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = d % 2 === 0 ? '#FDE68A' : 'rgba(255,255,255,0.85)';
+      ctx.fill();
+    }
   }
 
   function requireAuth(action) {

@@ -7,162 +7,265 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
-      background: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(37, 99, 235, 0.22), transparent 60%),
+        radial-gradient(700px 420px at 90% 10%, rgba(16, 185, 129, 0.14), transparent 55%),
+        #070B14;
       color: #E2E8F0;
       min-height: 100vh;
-      padding: 24px 18px 40px;
+      padding: 28px 20px 44px;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
     .top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .top h1 { font-size: 20px; font-weight: 800; color: #fff; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #0D9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+    .top h1 { font-size: 20px; font-weight: 800; color: #F8FAFC; letter-spacing: -0.02em; }
     .top p { font-size: 13px; color: #94A3B8; margin-top: 2px; }
     .back-link {
       font-size: 12.5px;
-      color: #93C5FD;
+      font-weight: 600;
+      color: #CBD5E1;
       text-decoration: none;
-      border: 1px solid #334155;
-      padding: 6px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(30, 41, 59, 0.55);
+      padding: 7px 14px;
       border-radius: 999px;
+      transition: all 0.16s ease;
     }
+    .back-link:hover { border-color: #60A5FA; color: #fff; }
+
     .layout {
       display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 18px;
+      grid-template-columns: 420px 1fr;
+      gap: 26px;
       align-items: start;
     }
-    @media (max-width: 880px) {
+    @media (max-width: 920px) {
       .layout { grid-template-columns: 1fr; }
     }
+
     .panel {
-      background: #1E293B;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 18px;
+      padding: 18px;
       margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
     .panel h2 {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: #fff;
-      margin-bottom: 10px;
+      color: #F8FAFC;
+      letter-spacing: 0.01em;
     }
-    .field { margin-bottom: 10px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: #94A3B8;
-      margin-bottom: 4px;
+    .step-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #60A5FA;
+      background: rgba(37, 99, 235, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: #94A3B8; margin-bottom: 5px; }
     .field select, .field input[type="text"] {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0F172A;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(2, 6, 23, 0.65);
       color: #F8FAFC;
       font-size: 13px;
     }
+    .field select:focus, .field input[type="text"]:focus { outline: none; border-color: #3B82F6; }
     .check {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 12.5px;
       color: #CBD5E1;
-      margin: 10px 0 12px;
+      margin: 12px 0 14px;
+      cursor: pointer;
     }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
       border: 0;
-      border-radius: 8px;
-      padding: 8px 14px;
+      border-radius: 10px;
+      padding: 9px 15px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
-    .btn-primary { background: #2563EB; color: #fff; }
-    .btn-ghost { background: #334155; color: #E2E8F0; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); }
+    .btn-ghost { background: rgba(51, 65, 85, 0.65); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.18); }
+
+    .code-shell {
+      background: #030712;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(30, 41, 59, 0.6);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.r { background: #F87171; } .dot.y { background: #FBBF24; } .dot.g { background: #34D399; }
+    .code-bar span { margin-left: 6px; font-size: 11px; color: #94A3B8; font-weight: 600; }
     pre.code {
-      background: #0B1120;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 10px 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #A7F3D0;
       overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-all;
     }
+
     .event-log {
-      max-height: 290px;
+      max-height: 260px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
     }
     .log-item {
-      background: #0B1120;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.12);
       border-left: 3px solid #38BDF8;
-      padding: 7px 10px;
-      border-radius: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      word-break: break-all;
     }
-    .log-item.track { border-left-color: #64748B; }
-    .log-item.reward, .log-item.coupon { border-left-color: #34D399; }
+    .log-item.track { border-left-color: #64748B; opacity: 0.85; }
+    .log-item.reward, .log-item.coupon, .log-item.lead { border-left-color: #34D399; }
     .log-item.error { border-left-color: #F87171; }
     .log-head { color: #94A3B8; margin-bottom: 2px; }
     .log-head strong { color: #F8FAFC; }
+
+    /* 右侧 iPhone 16 Pro 风格演示框 */
+    .stage { display: flex; flex-direction: column; align-items: center; }
     .phone-frame {
+      width: 100%;
+      max-width: 422px;
+      background: linear-gradient(160deg, #1E293B 0%, #090D16 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 44px;
+      padding: 13px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .phone-screen {
+      border-radius: 32px;
+      overflow: hidden;
+      background: #F2F4F8;
+      position: relative;
+    }
+    .island {
+      width: 112px;
+      height: 26px;
       background: #020617;
-      border: 1px solid #334155;
-      border-radius: 26px;
-      padding: 12px;
-      max-width: 440px;
-      margin: 0 auto;
-    }
-    .phone-notch {
-      width: 110px;
-      height: 5px;
       border-radius: 999px;
-      background: #334155;
-      margin: 0 auto 10px;
-    }
-    .host-header-sim {
-      font-size: 11.5px;
-      color: #94A3B8;
-      background: #0F172A;
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
+      margin: 0 auto 8px;
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+    .island::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1E3A8A, #020617);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .host-meta {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #34D399;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34D399;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
-      <div>
-        <h1>外部宿主平台模拟页（WanwuSDK 联调）</h1>
-        <p>左侧模拟合作方页面配置与事件监听，右侧实时通过 3 行 SDK 代码嵌入 H5 活动页</p>
+      <div class="brand-row">
+        <div class="logo-mark">W</div>
+        <div>
+          <h1>WanwuSDK 外部宿主联调工作台</h1>
+          <p>模拟银行 APP / 品牌小程序 / 公众号 3 行代码嵌入幸福社区 H5 活动页</p>
+        </div>
       </div>
       <a class="back-link" href="../index.html">← 返回项目首页</a>
     </div>
 
     <div class="layout">
-      <!-- 左栏：配置与日志 -->
       <div>
         <div class="panel">
-          <h2>1. 宿主挂载参数（切换后点重新挂载）</h2>
+          <div class="panel-head">
+            <h2>宿主挂载参数</h2>
+            <span class="step-chip">实时换肤</span>
+          </div>
           <div class="field">
             <label for="activitySelect">活动 ID（activityId）</label>
             <select id="activitySelect">
@@ -173,7 +276,7 @@
           <div class="field">
             <label for="channelSelect">渠道编码（channelCode）</label>
             <select id="channelSelect">
-              <option value="partner-bank-a">partner-bank-a（银行APP生活频道）</option>
+              <option value="partner-bank-a">partner-bank-a（银行 APP 生活频道）</option>
               <option value="partner-brand-water">partner-brand-water（品牌联名小程序）</option>
               <option value="wechat-mp-community">wechat-mp-community（街道公众号）</option>
             </select>
@@ -182,14 +285,14 @@
             <label for="themeSelect">白标主题色（theme.primary）</label>
             <select id="themeSelect">
               <option value="#0B57D0">科技蓝 #0B57D0（默认）</option>
-              <option value="#0F6E56">社区绿 #0F6E56</option>
+              <option value="#0D7A5F">社区绿 #0D7A5F</option>
               <option value="#6D28D9">联名紫 #6D28D9</option>
-              <option value="#B54708">暖橙色 #B54708</option>
+              <option value="#C2590A">暖橙色 #C2590A</option>
             </select>
           </div>
           <div class="field">
-            <label for="brandInput">联名品牌文案（theme.brandName）</label>
-            <input type="text" id="brandInput" value="某银行生活 × 万物云" />
+            <label for="brandInput">联名品牌标题（theme.brandName）</label>
+            <input type="text" id="brandInput" value="幸福社区" />
           </div>
           <label class="check">
             <input type="checkbox" id="ssoCheck" />
@@ -202,37 +305,48 @@
         </div>
 
         <div class="panel">
-          <h2>2. 接入代码（3 行即可挂载）</h2>
-          <pre class="code" id="snippet"></pre>
+          <div class="panel-head">
+            <h2>接入代码（3 行嵌入）</h2>
+            <span class="step-chip">Zero-Dependency</span>
+          </div>
+          <div class="code-shell">
+            <div class="code-bar">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+              <span>host-embed.html</span>
+            </div>
+            <pre class="code" id="snippet"></pre>
+          </div>
         </div>
 
         <div class="panel">
-          <h2>3. JSBridge 事件实时日志</h2>
-          <div class="btn-row" style="margin-bottom:8px;">
-            <button class="btn btn-ghost" id="clearLogBtn" type="button" style="padding:4px 10px;font-size:11.5px;">清空日志</button>
+          <div class="panel-head">
+            <h2>JSBridge 事件流</h2>
+            <button class="btn btn-ghost" id="clearLogBtn" type="button" style="padding:4px 10px;font-size:11px;">清空</button>
           </div>
           <div class="event-log" id="eventLog"></div>
         </div>
       </div>
 
-      <!-- 右栏：模拟外部宿主容器 -->
-      <div class="phone-frame">
-        <div class="phone-notch"></div>
-        <div class="host-header-sim">
-          <span>外部宿主容器区域</span>
-          <span id="sdkVerLabel">SDK v-</span>
+      <div class="stage">
+        <div class="phone-frame">
+          <div class="island" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div id="ww-activity"></div>
+          </div>
         </div>
-        <div id="ww-activity"></div>
+        <div class="host-meta">
+          <span class="live-pill">iframe 强隔离</span>
+          <span id="sdkVerLabel">WanwuSDK v-</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 1. 引入 SDK -->
   <script src="../sdk/wanwu-h5-sdk.js"></script>
   <script>
     var currentHandle = null;
     var eventLog = document.getElementById('eventLog');
-    document.getElementById('sdkVerLabel').textContent = 'SDK v' + WanwuSDK.version;
+    document.getElementById('sdkVerLabel').textContent = 'WanwuSDK v' + WanwuSDK.version;
 
     function addLog(type, payload) {
       var item = document.createElement('div');
@@ -264,16 +378,16 @@
       var activityId = document.getElementById('activitySelect').value;
       var channelCode = document.getElementById('channelSelect').value;
       var primary = document.getElementById('themeSelect').value;
-      var brandName = document.getElementById('brandInput').value.trim() || '万物云 · 社区服务';
+      var brandName = document.getElementById('brandInput').value.trim() || '幸福社区';
       var useSso = document.getElementById('ssoCheck').checked;
 
       var opts = {
         activityId: activityId,
         channelCode: channelCode,
-        communityId: '成都 · 万科城臻园（演示）',
+        communityId: '成都 · 万科城臻园',
         theme: { primary: primary, brandName: brandName },
         hostUser: useSso ? { openId: 'mock_host_oid_001', nickname: '宿主VIP用户', mockIsOwner: true } : null,
-        height: '700px',
+        height: '740px',
         debug: true,
         onReady: function (p) { addLog('ready', p); },
         onLogin: function (p) { addLog('login', p); },

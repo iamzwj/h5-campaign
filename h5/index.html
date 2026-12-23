@@ -8,25 +8,40 @@
 </head>
 <body>
   <div class="app" id="app">
-    <div class="demo-banner">内部测试 Demo · 仅使用模拟数据 · 原版交互 × H5 SDK 嵌入</div>
-
-    <!-- 顶部栏（复刻原版社区选择器 + 云朵胶囊） -->
+    <!-- 顶部栏 -->
     <header class="topbar">
       <div class="topbar-left">
-        <strong id="brandTitle">幸福社区</strong>
-        <select id="communitySelect" aria-label="切换小区">
-          <option value="成都 · 万科城臻园">成都 · 万科城臻园</option>
-          <option value="深圳 · 天誉花园">深圳 · 天誉花园</option>
-          <option value="杭州 · 良渚文化村">杭州 · 良渚文化村</option>
-        </select>
+        <span class="brand-mark" aria-hidden="true">幸</span>
+        <div class="brand-stack">
+          <strong id="brandTitle">幸福社区</strong>
+          <div class="loc-picker">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <select id="communitySelect" aria-label="切换小区">
+              <option value="成都 · 万科城臻园">成都 · 万科城臻园</option>
+              <option value="深圳 · 天誉花园">深圳 · 天誉花园</option>
+              <option value="杭州 · 良渚文化村">杭州 · 良渚文化村</option>
+            </select>
+          </div>
+        </div>
       </div>
-      <button class="cloud-chip" id="topCloudBtn" type="button">☁ <span id="topCloudBalance">--</span> 云朵</button>
+      <div class="topbar-right">
+        <button class="cloud-chip" id="topCloudBtn" type="button" title="查看我的云朵积分">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+          <span id="topCloudBalance">--</span>
+        </button>
+      </div>
     </header>
 
+    <div class="demo-ribbon">
+      <span class="demo-dot"></span>
+      <span>内部演示环境 · 仅模拟数据，不涉及真实交易或用户信息</span>
+    </div>
+
     <main class="content">
-      <!-- TAB 1 · 幸福社区（三大固定 IP + 签到 + 大转盘） -->
+      <!-- TAB 1 · 幸福社区 -->
       <div class="tab-panel active" id="panel-home">
-        <div class="hero-ip" id="heroIpCard">
+        <section class="hero-ip" id="heroIpCard">
+          <div class="hero-glow" aria-hidden="true"></div>
           <div class="hero-ip-top">
             <span class="hero-ip-badge" id="heroIpBadge">每月第 2 周周六 · 固定 IP</span>
             <button class="user-chip" id="userChip" type="button">未登录 · 去授权</button>
@@ -34,34 +49,40 @@
           <h1 class="hero-ip-title" id="heroIpTitle">幸福社区 · 便民服务日</h1>
           <p class="hero-ip-desc" id="heroIpDesc">免费磨刀 / 贴膜 / 洗地垫破冰，现场体验住这儿·家服透明拆洗与研选家免费入户检测</p>
           <div class="hero-ip-foot">
-            <div>
+            <div class="hero-ip-meta">
               <div class="hero-ip-date" id="heroIpDate">2026年12月12日（周六）14:00–17:00</div>
               <div class="hero-ip-loc" id="heroIpLoc">成都 · 万科城臻园 · 联合门店广场 · 渠道: default</div>
             </div>
             <button class="hero-cta" id="heroCtaBtn" type="button">去三步动线</button>
           </div>
-        </div>
+        </section>
 
         <!-- 三大固定 IP 切换 -->
         <div class="sec-head">
           <h2>月度三大固定 IP</h2>
-          <span class="sec-note">点击小卡切换主视觉</span>
+          <span class="sec-note">点击切换主会场</span>
         </div>
         <div class="ip-grid" id="ipGrid">
           <button type="button" class="ip-card is-active" data-ip="bianmin">
-            <span class="ip-ico blue">🔧</span>
+            <span class="ip-ico blue">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </span>
             <span class="ip-name">便民服务日</span>
             <span class="ip-when">第 2 周周六</span>
-            <span class="ip-desc">磨刀贴膜 · 三步动线</span>
+            <span class="ip-desc">磨刀贴膜 · 打卡领券</span>
           </button>
           <button type="button" class="ip-card" data-ip="senior">
-            <span class="ip-ico teal">💚</span>
+            <span class="ip-ico teal">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
             <span class="ip-name">银龄暖心日</span>
             <span class="ip-when">每月 19 日</span>
             <span class="ip-desc">适老关爱 · 健康服务</span>
           </button>
           <button type="button" class="ip-card" data-ip="cloud">
-            <span class="ip-ico amber">☁️</span>
+            <span class="ip-ico amber">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            </span>
             <span class="ip-name">云朵福利日</span>
             <span class="ip-when">每月 28 日</span>
             <span class="ip-desc">签到秒杀 · 福利加倍</span>
@@ -73,7 +94,7 @@
           <div class="card-head">
             <div>
               <h3>7 日递增签到</h3>
-              <p class="muted">1 / 2 / 4 / 8 / 16 / 32 / 64 云朵，漏签顺延</p>
+              <p class="muted">连续/累计最高可得 <strong>127 云朵</strong>，漏签顺延</p>
             </div>
             <button class="btn btn-primary btn-sm" id="checkinBtn" type="button">立即签到</button>
           </div>
@@ -81,39 +102,48 @@
         </section>
 
         <!-- 云朵大转盘 -->
-        <section class="card">
+        <section class="card wheel-card">
           <div class="card-head">
             <div>
               <h3>云朵大转盘</h3>
-              <p class="muted">每次消耗 <span id="wheelCostLabel">5</span> 云朵（实时回传宿主 reward 事件）</p>
+              <p class="muted">每次消耗 <span id="wheelCostLabel">5</span> 云朵 · 实时同步宿主事件</p>
             </div>
-            <span class="pill-soft" id="spinStatus">可参与</span>
+            <span class="status-badge" id="spinStatus">可参与</span>
           </div>
-          <div class="wheel-wrap">
-            <div class="wheel-pointer" aria-hidden="true">▼</div>
-            <canvas id="wheelCanvas" width="260" height="260"></canvas>
-            <button class="wheel-center" id="spinBtn" type="button">抽奖<br/><small>-5云朵</small></button>
+          <div class="wheel-stage">
+            <div class="wheel-wrap">
+              <div class="wheel-pointer" aria-hidden="true">
+                <svg width="26" height="28" viewBox="0 0 26 28"><path d="M13 27L2 6a2 2 0 0 1 1.7-3h18.6A2 2 0 0 1 24 6L13 27z" fill="#EF4444" stroke="#fff" stroke-width="2"/></svg>
+              </div>
+              <canvas id="wheelCanvas" width="320" height="320"></canvas>
+              <button class="wheel-center" id="spinBtn" type="button"><span>抽奖</span><small>-5 云朵</small></button>
+            </div>
           </div>
         </section>
       </div>
 
-      <!-- TAB 2 · 三步动线（原版核心动线） -->
+      <!-- TAB 2 · 三步动线 -->
       <div class="tab-panel" id="panel-flow">
         <div class="flow-head">
           <div class="flow-head-top">
-            <span>便民服务日 · 签到领福利 3 步走</span>
-            <span id="flowProgressText">已完成 0 / 3 步</span>
+            <div>
+              <div class="flow-kicker">OFFLINE TO ONLINE</div>
+              <strong>便民服务日 · 三步领福利</strong>
+            </div>
+            <span class="flow-pill" id="flowProgressText">0 / 3 步</span>
           </div>
           <div class="progress"><div id="flowProgressBar" class="progress-bar"></div></div>
         </div>
 
-        <!-- 第 1 步 -->
         <div class="step-card is-current" id="stepCard1">
           <div class="step-top">
-            <span class="step-label">第 1 步 · 微信扫码签到</span>
+            <div class="step-title-wrap">
+              <span class="step-num">1</span>
+              <span class="step-label">微信扫码签到领体验</span>
+            </div>
             <span class="step-badge" id="stepBadge1">待完成</span>
           </div>
-          <p class="step-text">选择 1 项免费便民体验（磨刀 / 贴膜 / 洗地垫任选），签到即发 <strong>便民体验卡</strong> 到「我的」。</p>
+          <p class="step-text">选择 1 项免费便民体验，签到即发放 <strong>便民体验卡</strong> 至「我的」。</p>
           <div class="opt-grid cols-3" id="freeOptGrid">
             <button type="button" class="opt active" data-free="免费磨刀">免费磨刀</button>
             <button type="button" class="opt" data-free="手机贴膜">手机贴膜</button>
@@ -122,23 +152,27 @@
           <button class="step-btn" id="btnStep1" type="button">签到并领取便民体验卡</button>
         </div>
 
-        <!-- 第 2 步 -->
         <div class="step-card is-locked" id="stepCard2">
           <div class="step-top">
-            <span class="step-label">第 2 步 · 发帖领半价洗油烟机券</span>
+            <div class="step-title-wrap">
+              <span class="step-num">2</span>
+              <span class="step-label">发帖领半价洗油烟机券</span>
+            </div>
             <span class="step-badge" id="stepBadge2">完成第 1 步开启</span>
           </div>
-          <p class="step-text">体验后拍照带话题发 <strong>小红书 / 抖音</strong>；通过模拟核准即可领 <strong>半价清洗油烟机券 + 50 云朵</strong>。</p>
+          <p class="step-text">体验后带话题发布 <strong>小红书 / 抖音</strong>，通过核准即领 <strong>半价清洗油烟机券 + 50 云朵</strong>。</p>
           <button class="step-btn locked" id="btnStep2" type="button" disabled>模拟发帖并核准领券</button>
         </div>
 
-        <!-- 第 3 步 -->
         <div class="step-card is-locked" id="stepCard3">
           <div class="step-top">
-            <span class="step-label">第 3 步 · 展位扫码打卡（送 6 云朵）</span>
+            <div class="step-title-wrap">
+              <span class="step-num">3</span>
+              <span class="step-label">展位打卡送 6 云朵</span>
+            </div>
             <span class="step-badge" id="stepBadge3">完成第 2 步开启</span>
           </div>
-          <p class="step-text">选择业务展位打卡，送 <strong>6 云朵</strong> 并模拟将留资线索回流至住这儿·家服 / 研选家。</p>
+          <p class="step-text">选择业务展位扫码打卡，送 <strong>6 云朵</strong> 并模拟线索回流至家服 / 研选家。</p>
           <div class="opt-grid cols-2" id="bizOptGrid">
             <button type="button" class="opt active teal" data-biz="住这儿·家服清洗">住这儿·家服清洗</button>
             <button type="button" class="opt" data-biz="研选家免费检测">研选家免费检测</button>
@@ -148,34 +182,38 @@
         </div>
       </div>
 
-      <!-- TAB 3 · 口碑发帖（原版 AI 文案 + 核准） -->
+      <!-- TAB 3 · 口碑发帖 -->
       <div class="tab-panel" id="panel-share">
-        <div class="share-intro">
-          <div class="share-intro-ic">🌟</div>
+        <div class="share-hero">
+          <div class="share-hero-ico">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
           <div>
-            <div class="share-intro-title">发口碑贴 · 赚 50 云朵积分</div>
-            <div class="share-intro-sub">复制 AI 文案配实拍图发小红书/抖音 → 上传截图 → 模拟核准通过领云朵</div>
+            <div class="share-hero-title">发口碑贴 · 赚 50 云朵</div>
+            <div class="share-hero-sub">复制 AI 文案配实拍图发社交平台，核准通过自动入账</div>
           </div>
         </div>
         <section class="card">
           <div class="card-head">
             <div>
-              <h3>AI 推荐文案（可一键复制）</h3>
-              <p class="muted">按当前社区与活动自动生成</p>
+              <h3>AI 推荐文案</h3>
+              <p class="muted">已根据当前小区与体验项目自动生成</p>
             </div>
+            <span class="status-badge">即拷即用</span>
           </div>
           <div class="ai-copy-box" id="aiCopyBox"></div>
           <div class="btn-row">
-            <button class="btn btn-ghost btn-sm" id="copyAiBtn" type="button">复制 AI 文案</button>
-            <button class="btn btn-primary btn-sm" id="submitProofBtn" type="button">上传截图并核准（+50云朵）</button>
+            <button class="btn btn-soft btn-flex" id="copyAiBtn" type="button">复制文案</button>
+            <button class="btn btn-primary btn-flex" id="submitProofBtn" type="button">模拟核准领 50 云朵</button>
           </div>
           <div class="proof-status" id="proofStatus">状态：待提交</div>
         </section>
       </div>
 
-      <!-- TAB 4 · 我的权益（原版业主账户 + 3 类记录） -->
+      <!-- TAB 4 · 我的权益 -->
       <div class="tab-panel" id="panel-mine">
         <div class="mine-hero">
+          <div class="mine-sheen" aria-hidden="true"></div>
           <div class="mine-top">
             <div>
               <div class="mine-label">幸福社区业主账户（模拟）</div>
@@ -218,20 +256,33 @@
       </div>
     </main>
 
-    <!-- 底部 4 Tab（复刻原版） -->
+    <!-- 底部 4 Tab -->
     <nav class="tabbar">
-      <button class="tab-btn active" data-tab="home" type="button"><span class="tab-ico">🏠</span><span>幸福社区</span></button>
-      <button class="tab-btn" data-tab="flow" type="button"><span class="tab-ico">🎯</span><span>三步动线</span></button>
-      <button class="tab-btn" data-tab="share" type="button"><span class="tab-ico">✨</span><span>口碑发帖</span></button>
-      <button class="tab-btn" data-tab="mine" type="button"><span class="tab-ico">👤</span><span>我的</span></button>
+      <button class="tab-btn active" data-tab="home" type="button">
+        <svg class="tab-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>幸福社区</span>
+      </button>
+      <button class="tab-btn" data-tab="flow" type="button">
+        <svg class="tab-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <span>三步动线</span>
+      </button>
+      <button class="tab-btn" data-tab="share" type="button">
+        <svg class="tab-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+        <span>口碑发帖</span>
+      </button>
+      <button class="tab-btn" data-tab="mine" type="button">
+        <svg class="tab-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        <span>我的</span>
+      </button>
     </nav>
   </div>
 
-  <!-- 渐进式模拟授权弹窗 -->
+  <!-- 模拟授权弹窗 -->
   <div class="modal-mask" id="authModal" hidden>
     <div class="modal-card">
-      <h3>模拟手机号授权登录</h3>
-      <p class="muted">游客可自由浏览；领权益/打卡前完成授权。本页仅做演示，不采集真实信息。</p>
+      <div class="modal-badge">渐进式授权演示</div>
+      <h3>授权参与社区活动</h3>
+      <p class="muted">游客可自由浏览；领权益、抽奖或打卡前完成一次授权。仅演示流程，不采集真实信息。</p>
       <label class="field">
         <span>模拟手机号</span>
         <input type="tel" id="phoneInput" value="13800138000" maxlength="11" />
@@ -242,10 +293,10 @@
       </label>
       <label class="check-line">
         <input type="checkbox" id="privacyCheck" checked />
-        <span>同意《演示隐私授权说明》</span>
+        <span>阅读并同意《演示隐私授权说明》</span>
       </label>
       <div class="modal-actions">
-        <button class="btn btn-ghost" id="authCancelBtn" type="button">先逛逛</button>
+        <button class="btn btn-soft" id="authCancelBtn" type="button">先逛逛</button>
         <button class="btn btn-primary" id="authConfirmBtn" type="button">同意并授权</button>
       </div>
     </div>
