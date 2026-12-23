@@ -1,0 +1,31 @@
+name: Deploy to Tencent Cloud
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify JS syntax
+        run: |
+          node --check sdk/wanwu-h5-sdk.js
+          node --check h5/config/activities.js
+          node --check h5/app.js
+
+      - name: Deploy static files via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.TC_HOST }}
+          username: ${{ secrets.TC_USER }}
+          key: ${{ secrets.TC_SSH_KEY }}
+          port: ${{ secrets.TC_PORT || 22 }}
+          source: "index.html,sdk,h5,demo-host"
+          target: ${{ secrets.TC_DEPLOY_PATH }}
+          rm: false

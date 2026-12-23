@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>幸福社区 H5 活动页 · 内部测试 Demo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- 顶部演示提示条 -->
+    <div class="demo-banner">内部测试 Demo · 仅使用模拟数据，不涉及真实用户/资金/权益</div>
+
+    <!-- Hero 头部 -->
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-pill" id="brandBadge">万物云 · 社区服务</span>
+        <button class="user-chip" id="userChip" type="button">未登录 · 去授权</button>
+      </div>
+      <div class="activity-tag" id="activityBadge">幸福社区计划 · 固定 IP</div>
+      <h1 id="activityTitle">便民服务日 · 暖冬专场</h1>
+      <p class="hero-sub" id="activitySubtitle">签到领体验 · 转盘抽福利 · 一键预约上门服务</p>
+      <div class="hero-meta">
+        <span id="communityLabel">📍 成都 · 万科城臻园（演示）</span>
+        <span id="channelLabel">渠道: default</span>
+      </div>
+    </header>
+
+    <!-- 权益概览条 -->
+    <section class="stats-bar">
+      <div class="stat-item">
+        <strong id="cloudBalance">--</strong>
+        <span>云朵余额（模拟）</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <strong id="identityLabel">访客</strong>
+        <span>当前身份</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <strong id="rewardCount">0</strong>
+        <span>我的权益</span>
+      </div>
+    </section>
+
+    <!-- 底部 Tab 切换的内容区 -->
+    <main class="content">
+      <!-- 首页：活动玩法 -->
+      <div class="tab-panel active" id="panel-home">
+        <!-- 7日递增签到 -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>7 日递增签到</h2>
+              <p class="muted">连续/累计签到送云朵（1/2/4/8/16/32/64），漏签顺延</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="checkinBtn" type="button">立即签到</button>
+          </div>
+          <div class="checkin-grid" id="checkinGrid"></div>
+        </section>
+
+        <!-- 大转盘抽奖 -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>云朵大转盘</h2>
+              <p class="muted">每次消耗 <span id="wheelCostLabel">5</span> 云朵（模拟幂等发奖）</p>
+            </div>
+            <span class="pill-soft" id="spinStatus">可参与</span>
+          </div>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <canvas id="wheelCanvas" width="280" height="280"></canvas>
+            <button class="wheel-center" id="spinBtn" type="button">抽奖<br/><small>-5云朵</small></button>
+          </div>
+          <div class="wheel-actions">
+            <button class="btn btn-ghost btn-sm" id="shareBtn" type="button">分享给邻居（模拟事件）</button>
+          </div>
+        </section>
+
+        <!-- 报名与预约 -->
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>便民服务预约</h2>
+              <p class="muted">模拟预约排期与工单线索回流</p>
+            </div>
+          </div>
+          <div class="service-list" id="serviceList"></div>
+        </section>
+      </div>
+
+      <!-- 我的权益 -->
+      <div class="tab-panel" id="panel-rewards">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>我的权益 / 卡券</h2>
+              <p class="muted">实时记录签到、抽奖、预约（仅当前浏览器模拟）</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="resetDemoBtn" type="button">重置演示数据</button>
+          </div>
+          <div id="rewardsList" class="records-list">
+            <div class="empty">暂无记录，快去签到或抽奖试试吧</div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="tabbar">
+      <button class="tab-btn active" data-tab="home" type="button">
+        <span class="tab-ico">🎁</span><span>活动会场</span>
+      </button>
+      <button class="tab-btn" data-tab="rewards" type="button">
+        <span class="tab-ico">🎟️</span><span>我的权益</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 模拟渐进式授权弹窗 -->
+  <div class="modal-mask" id="authModal" hidden>
+    <div class="modal-card">
+      <h3>模拟手机号授权登录</h3>
+      <p class="muted">游客可先浏览；参与签到、抽奖或预约前需完成授权。本页面为演示，不会采集真实手机号。</p>
+      <label class="field">
+        <span>模拟手机号（默认测试号）</span>
+        <input type="tel" id="phoneInput" value="13800138000" maxlength="11" />
+      </label>
+      <label class="check-line">
+        <input type="checkbox" id="mockOwnerCheck" checked />
+        <span>模拟 CRM 撞库命中为「已绑房业主」</span>
+      </label>
+      <label class="check-line">
+        <input type="checkbox" id="privacyCheck" checked />
+        <span>我已阅读并同意《演示隐私授权说明》</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="authCancelBtn" type="button">先逛逛</button>
+        <button class="btn btn-primary" id="authConfirmBtn" type="button">同意并登录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模拟预约弹窗 -->
+  <div class="modal-mask" id="bookModal" hidden>
+    <div class="modal-card">
+      <h3 id="bookTitle">服务预约</h3>
+      <p class="muted" id="bookDesc"></p>
+      <div class="slot-group" id="slotGroup"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="bookCancelBtn" type="button">取消</button>
+        <button class="btn btn-primary" id="bookConfirmBtn" type="button">确认预约</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./config/activities.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

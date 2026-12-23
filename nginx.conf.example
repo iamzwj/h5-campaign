@@ -1,0 +1,32 @@
+server {
+    listen 80;
+    server_name h5-sdk.your-domain.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name h5-sdk.your-domain.com;
+
+    ssl_certificate     /etc/nginx/ssl/fullchain.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey.pem;
+
+    root /var/www/wanwu-h5-sdk;
+    index index.html;
+
+    # 允许外部平台加载 SDK 脚本
+    location /sdk/ {
+        add_header Access-Control-Allow-Origin * always;
+        add_header Cache-Control "public, max-age=300";
+    }
+
+    # H5 活动页（允许被宿主 iframe 嵌入）
+    location /h5/ {
+        add_header X-Frame-Options "" always;
+        add_header Cache-Control "no-cache";
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
