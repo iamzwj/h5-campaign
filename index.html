@@ -6,62 +6,41 @@
   <title>万科物业 · 幸福社区 H5 SDK 化嵌入演示</title>
   <style>
     :root {
-      /* 万科物业 D-Gen 官方品牌色（取自 vanke-property-color.png） */
+      /* 万科物业 D-Gen 官方品牌色 */
       --green: #8DC21F;
       --green-dark: #4F720B;
-      --green-deep: #344D07;
+      --green-deep: #2F4706;
       --green-mid: #54B050;
       --yellow: #C8DC88;
-      --yellow-light: #E8F2C2;
-      --brand-gray: #9E9E9F;
-      --bg: #F6F8F3;
+      --bg: #F5F7F2;
       --ink: #1F2617;
-      --mute: #6E7667;
+      --mute: #6B7364;
       --line: rgba(31, 38, 23, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background:
-        radial-gradient(900px 480px at 8% -8%, rgba(0, 168, 107, 0.10), transparent 60%),
-        radial-gradient(760px 420px at 94% 0%, rgba(245, 180, 0, 0.12), transparent 55%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 20px 64px; }
 
-    /* 顶部品牌栏 */
+    /* 1. 顶部纯导航栏（简洁、不抢戏） */
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 12px 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      margin-bottom: 24px;
+      padding: 12px 4px 18px;
+      margin-bottom: 6px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--green), var(--green-bright));
-      color: var(--yellow-light);
-      font-weight: 900;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 123, 79, 0.25);
-    }
-    .brand-text strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.2; }
-    .brand-text span { display: block; font-size: 11px; color: var(--mute); font-weight: 600; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 26px; width: auto; display: block; }
+    .brand-sep { width: 1px; height: 20px; background: #DBDCDC; }
+    .brand-label { font-size: 14px; font-weight: 800; color: var(--ink); }
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -69,307 +48,310 @@
       font-size: 11.5px;
       font-weight: 700;
       color: var(--green-dark);
-      background: #E6F6F0;
-      border: 1px solid rgba(0, 123, 79, 0.18);
+      background: #EBF5D7;
       padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .status-pill::before {
       content: "";
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--green-bright);
-      box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.2);
+      background: var(--green);
     }
 
-    /* 主视觉 Hero */
+    /* 2. 主视觉 Banner（明确的主展示区 + 唯一主按钮） */
     .hero {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: center;
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 36px 34px;
       color: #fff;
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(460px 280px at 92% 18%, rgba(200, 220, 136, 0.42), transparent 68%),
-        linear-gradient(132deg, #2D4405 0%, #5B820F 54%, #8DC21F 100%);
-      box-shadow: 0 22px 48px -14px rgba(58, 84, 9, 0.36);
-      margin-bottom: 24px;
+        radial-gradient(420px 280px at 88% 15%, rgba(200, 220, 136, 0.40), transparent 68%),
+        linear-gradient(130deg, #2D4405 0%, #5B820F 56%, #8DC21F 100%);
+      box-shadow: 0 20px 44px -16px rgba(47, 71, 6, 0.38);
     }
-    .hero::after {
-      content: "";
-      position: absolute;
-      left: -60px;
-      bottom: -80px;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 224, 102, 0.16), transparent 70%);
-      pointer-events: none;
-    }
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 800;
-      color: #10211A;
-      background: linear-gradient(135deg, var(--yellow-light), var(--yellow));
-      padding: 4px 12px;
+      color: #2D4405;
+      background: #E8F2C2;
+      padding: 3px 11px;
       border-radius: 999px;
       margin-bottom: 14px;
+      letter-spacing: 0.02em;
     }
     .hero h1 {
       font-size: 32px;
       font-weight: 900;
       letter-spacing: -0.025em;
-      line-height: 1.22;
+      line-height: 1.24;
       margin-bottom: 12px;
     }
     .hero p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 520px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+      max-width: 460px;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
+    .btn-hero {
       display: inline-flex;
       align-items: center;
       gap: 7px;
       text-decoration: none;
       font-size: 13.5px;
       font-weight: 800;
-      padding: 11px 20px;
+      padding: 12px 22px;
       border-radius: 12px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      background: #FFFFFF;
+      color: var(--green-deep);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      transition: transform 0.16s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-yellow {
-      background: linear-gradient(135deg, var(--yellow-light), var(--yellow));
-      color: #10211A;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-    }
-    .btn-glass {
+    .btn-hero:hover { transform: translateY(-1px); }
+    .btn-hero-sub {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.30);
     }
+    .btn-hero-sub:hover { background: rgba(255, 255, 255, 0.22); }
 
-    /* Hero 右侧代码卡 */
+    /* Hero 右侧代码展示（不再截断 + 可复制） */
     .code-card {
-      position: relative;
-      z-index: 1;
-      background: rgba(6, 20, 15, 0.82);
-      border: 1px solid rgba(255, 224, 102, 0.22);
-      border-radius: 18px;
+      background: rgba(14, 24, 6, 0.88);
+      border: 1px solid rgba(200, 220, 136, 0.28);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.30);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
     }
     .code-bar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.7);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
       font-weight: 600;
     }
-    .dot { width: 9px; height: 9px; border-radius: 50%; }
-    .dot.r { background: #F87171; } .dot.y { background: #FBBF24; } .dot.g { background: #34D399; }
+    .code-dots { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.r { background: #F87171; } .dot.y { background: #FBBF24; } .dot.g { background: #8DC21F; }
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #E8F2C2;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
     .code-card pre {
       padding: 14px 16px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
       line-height: 1.7;
-      color: #D1FAE5;
-      overflow-x: auto;
+      color: #E8F2C2;
+      white-space: pre-wrap;
+      word-break: break-all;
     }
-    .c-k { color: #FFE066; }
-    .c-s { color: #86EFAC; }
-    .c-m { color: #94A3B8; }
+    .c-k { color: #C8DC88; font-weight: 700; }
+    .c-s { color: #8DC21F; }
+    .c-m { color: #8FA082; }
 
-    /* 能力条 */
-    .caps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .cap {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .cap-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #E6F6F0;
-      color: var(--green);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: none;
-    }
-    .cap:nth-child(even) .cap-dot { background: #FFF8E1; color: #B88600; }
-
-    /* 入口卡片 */
-    .section-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .section-title::before {
-      content: "";
-      width: 4px;
-      height: 16px;
-      border-radius: 2px;
-      background: linear-gradient(180deg, var(--yellow), var(--green));
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px;
-      color: inherit;
-      box-shadow: 0 4px 16px rgba(0, 62, 40, 0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(0, 123, 79, 0.35);
-      box-shadow: 0 14px 30px rgba(0, 77, 50, 0.10);
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .card-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #E6F6F0;
-      color: var(--green);
-    }
-    .card.is-gold .card-ico { background: #FFF8E1; color: #C28800; }
-    .card-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--green-dark);
-      background: #E6F6F0;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .card.is-gold .card-tag { color: #8A5D00; background: #FFF3C4; }
-    .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
-    .card p { font-size: 13px; color: var(--mute); flex: 1; margin-bottom: 14px; }
-    .card-go {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--green);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* SDK 底部说明栏 */
-    .sdk-bar {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 20px;
+    /* 3. 纯说明信息条（无卡片外框、无按钮外观，一眼看出只是介绍） */
+    .info-strip {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
+      gap: 10px 24px;
+      padding: 16px 6px 26px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--line);
       font-size: 13px;
       color: var(--mute);
     }
-    .sdk-bar code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: #E6F6F0;
+    .info-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .info-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #E8F2C2;
       color: var(--green-dark);
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4. 明确的可点击入口区（卡片带实体按钮） */
+    .sec-head {
+      margin: 22px 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .sec-head h2 { font-size: 17px; font-weight: 900; color: var(--ink); }
+    .sec-head span { font-size: 12.5px; color: var(--mute); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .entry-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px rgba(45, 62, 16, 0.045);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .entry-card.is-primary {
+      border-color: rgba(141, 194, 31, 0.55);
+      background: linear-gradient(180deg, #FBFDF4 0%, #FFFFFF 60%);
+    }
+    .entry-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+      box-shadow: 0 12px 28px rgba(91, 130, 15, 0.12);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: #EBF5D7;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card-num { font-size: 12px; font-weight: 800; color: #9E9E9F; }
+    .entry-card h3 { font-size: 17px; font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+    .entry-card p { font-size: 13px; color: var(--mute); flex: 1; margin-bottom: 18px; }
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #F3F8E4;
+      color: var(--green-deep);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .entry-card.is-primary .card-btn {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(141, 194, 31, 0.55);
+    }
+    .card-btn:hover { background: var(--green); color: #fff; }
+
+    /* 5. 页脚（弱化纯文本） */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
       font-size: 12px;
+      color: var(--mute);
+    }
+    .footer code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--green-dark);
+      background: #EBF5D7;
+      padding: 2px 7px;
+      border-radius: 6px;
       font-weight: 700;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .hero { grid-template-columns: 1fr; padding: 26px 22px; }
       .hero h1 { font-size: 25px; }
-      .caps { grid-template-columns: repeat(2, 1fr); }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- 顶部栏 -->
     <header class="nav">
       <div class="brand">
-        <img src="./h5/assets/vanke-property-color.png" alt="万科物业" style="height:26px;width:auto;display:block;" />
-        <div class="brand-text" style="border-left:1px solid #DBDCDC;padding-left:10px;">
-          <strong>幸福社区</strong>
-          <span>公司服务能力 H5 SDK 化嵌入演示</span>
-        </div>
+        <img src="./h5/assets/vanke-property-color.png" alt="万科物业" />
+        <span class="brand-sep"></span>
+        <span class="brand-label">幸福社区 H5 SDK 演示</span>
       </div>
       <span class="status-pill">模拟数据 · 已上线</span>
     </header>
 
+    <!-- 主 Banner（视觉中心 + 两个主按钮） -->
     <section class="hero">
       <div>
-        <span class="kicker">MVP 演示工程 · 万科物业黄绿版</span>
+        <span class="hero-tag">MVP 演示工程 · 万科物业官方色 #8DC21F</span>
         <h1>把社区活动与权益，<br />3 行代码装进任何平台</h1>
-        <p>将「便民服务日 / 银龄暖心日 / 云朵福利日」封装为轻量 H5 SDK，支持样式隔离、白标换肤、宿主免登透传与实时事件回传。</p>
+        <p>将「便民服务日 / 银龄暖心日 / 云朵福利日」封装为轻量 H5 SDK，外部平台无需重复开发即可嵌入活动并实时接收中奖与预约事件。</p>
         <div class="cta-row">
-          <a class="btn btn-yellow" href="./demo-host/index.html">
+          <a class="btn-hero" href="./demo-host/index.html">
             打开宿主联调工作台
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn-glass" href="./h5/index.html?activityId=S01-2026-12-bianmin&channelCode=standalone">直接体验 H5 活动页</a>
+          <a class="btn-hero-sub" href="./h5/index.html?activityId=S01-2026-12-bianmin&channelCode=standalone">只看手机 H5 页面</a>
         </div>
       </div>
+
       <div class="code-card">
         <div class="code-bar">
-          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span style="margin-left:4px;">外部平台接入仅需 3 行</span>
+          <div class="code-dots">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span style="margin-left:4px;">embed.html</span>
+          </div>
+          <button class="copy-btn" id="copySnippetBtn" type="button">复制代码</button>
         </div>
-        <pre><code><span class="c-m">&lt;!-- 1. 引入 SDK --&gt;</span>
+        <pre id="heroCode"><code><span class="c-m">&lt;!-- 1. 引入 SDK --&gt;</span>
 &lt;<span class="c-k">script</span> src=<span class="c-s">"https://h5.17design.fun/sdk/wanwu-h5-sdk.js"</span>&gt;&lt;/<span class="c-k">script</span>&gt;
 
 <span class="c-m">&lt;!-- 2. 放置容器 --&gt;</span>
 &lt;<span class="c-k">div</span> id=<span class="c-s">"ww-activity"</span>&gt;&lt;/<span class="c-k">div</span>&gt;
 
-<span class="c-m">// 3. 一键挂载并监听中奖</span>
+<span class="c-m">// 3. 一键挂载</span>
 WanwuSDK.<span class="c-k">mount</span>(<span class="c-s">'#ww-activity'</span>, {
   activityId: <span class="c-s">'S01-2026-12-bianmin'</span>,
   channelCode: <span class="c-s">'partner-bank-a'</span>,
@@ -378,50 +360,69 @@ WanwuSDK.<span class="c-k">mount</span>(<span class="c-s">'#ww-activity'</span>,
       </div>
     </section>
 
-    <div class="caps">
-      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></span>iframe 强隔离</div>
-      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></span>渠道白标换肤</div>
-      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg></span>渐进授权免登</div>
-      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/><path d="M10 18l-6-6 6-6"/></svg></span>JSBridge 事件流</div>
+    <!-- 纯介绍信息条（明确区分：这里不是按钮） -->
+    <div class="info-strip" aria-label="核心能力说明">
+      <div class="info-item"><span class="info-check">✓</span>iframe 强隔离（不污染宿主样式）</div>
+      <div class="info-item"><span class="info-check">✓</span>渠道白标换肤（动态切换主题色）</div>
+      <div class="info-item"><span class="info-check">✓</span>渐进授权与免登透传</div>
+      <div class="info-item"><span class="info-check">✓</span>JSBridge 实时事件回传</div>
     </div>
 
-    <div class="section-title">快速体验入口</div>
-    <div class="grid">
-      <a class="card is-gold" href="./demo-host/index.html">
-        <div class="card-top">
-          <div class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <span class="card-tag">推荐先看</span>
-        </div>
-        <h3>外部宿主模拟工作台</h3>
-        <p>模拟银行 APP、品牌小程序等平台接入，实时切换主题色、渠道和免登状态，观察跨 iframe 事件回传。</p>
-        <span class="card-go">进入工作台 →</span>
-      </a>
+    <!-- 明确的可点击入口区（每个卡片底部有实体按钮） -->
+    <div class="sec-head">
+      <h2>选择你要打开的页面</h2>
+      <span>给领导/合作方演示推荐先开「01」</span>
+    </div>
 
-      <a class="card" href="./h5/index.html?activityId=S01-2026-12-bianmin&channelCode=standalone">
-        <div class="card-top">
-          <div class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-          <span class="card-tag">S01 模板</span>
+    <section class="grid">
+      <article class="entry-card is-primary">
+        <div class="card-meta">
+          <span class="card-badge">推荐先看</span>
+          <span class="card-num">01</span>
+        </div>
+        <h3>外部宿主联调工作台</h3>
+        <p>模拟银行 APP、品牌小程序嵌入效果。左侧改主题色/渠道/免登并看代码，右侧手机框实时交互与事件日志。</p>
+        <a class="card-btn" href="./demo-host/index.html">进入工作台 →</a>
+      </article>
+
+      <article class="entry-card">
+        <div class="card-meta">
+          <span class="card-badge">S01 模板</span>
+          <span class="card-num">02</span>
         </div>
         <h3>便民服务日 H5 活动页</h3>
-        <p>融合原版交互：三大固定 IP 切换、7 日递增签到、黄绿金边大转盘、三步动线、口碑发帖与我的权益。</p>
-        <span class="card-go">立即体验 →</span>
-      </a>
+        <p>直接打开用户看到的手机页面：专属 3D Banner、三大 IP 瓷片切换、黄绿大转盘、三步动线、口碑发帖与我的权益。</p>
+        <a class="card-btn" href="./h5/index.html?activityId=S01-2026-12-bianmin&channelCode=standalone">打开活动页 →</a>
+      </article>
 
-      <a class="card" href="./h5/index.html?activityId=S02-2026-12-cloud&channelCode=standalone">
-        <div class="card-top">
-          <div class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
-          <span class="card-tag">S02 模板</span>
+      <article class="entry-card">
+        <div class="card-meta">
+          <span class="card-badge">S02 模板</span>
+          <span class="card-num">03</span>
         </div>
         <h3>云朵福利日 H5 活动页</h3>
-        <p>JSON 配置驱动的第二套活动模板，验证同一套代码只需改配置即可快速切换不同主会场与奖品池。</p>
-        <span class="card-go">立即体验 →</span>
-      </a>
-    </div>
+        <p>同一套代码用不同 JSON 配置切换的第二套主会场，验证活动模板化、奖品池与主题色可配置能力。</p>
+        <a class="card-btn" href="./h5/index.html?activityId=S02-2026-12-cloud&channelCode=standalone">打开云朵场 →</a>
+      </article>
+    </section>
 
-    <div class="sdk-bar">
-      <div><strong>对外 SDK 地址：</strong><code>https://h5.17design.fun/sdk/wanwu-h5-sdk.js</code></div>
-      <div>零依赖原生 JS · 后续迁回公司蝶发服务器仅需同步静态目录与接口地址</div>
-    </div>
+    <footer class="footer">
+      <div>对外 SDK 引用地址：<code>https://h5.17design.fun/sdk/wanwu-h5-sdk.js</code></div>
+      <div>零依赖原生 JS · 后续迁回公司蝶发服务器只需同步目录与接口</div>
+    </footer>
   </div>
+
+  <script>
+    document.getElementById('copySnippetBtn').onclick = function () {
+      var text = document.getElementById('heroCode').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          var btn = document.getElementById('copySnippetBtn');
+          btn.textContent = '已复制 ✓';
+          setTimeout(function () { btn.textContent = '复制代码'; }, 1800);
+        });
+      }
+    };
+  </script>
 </body>
 </html>
