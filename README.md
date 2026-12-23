@@ -31,19 +31,21 @@ python3 -m http.server 8080
 - 入口页：`http://localhost:8080/`
 - 外部宿主模拟页：`http://localhost:8080/demo-host/index.html`
 
-## 自动部署到腾讯云（GitHub Actions）
+## 自动部署到腾讯云（GitHub Actions，对齐 D-gen 规范）
 
-在你的 GitHub 私有仓库 → **Settings → Secrets and variables → Actions** 中添加：
+部署目标复用腾讯云服务器 `49.235.121.231`（用户 `ubuntu`），静态目录独立放在 `/var/www/h5.17design.fun`（不干扰 `17design.fun` / `app.17design.fun`）。
+
+在 GitHub 仓库 → **Settings → Secrets and variables → Actions** 中添加：
 
 | Secret 名称 | 说明 |
 | --- | --- |
-| `TC_HOST` | 腾讯云服务器公网 IP |
-| `TC_USER` | SSH 用户名（如 `ubuntu` 或 `root`） |
-| `TC_SSH_KEY` | 部署用的 SSH 私钥（勿提交到代码库） |
-| `TC_PORT` | SSH 端口（默认 `22`，可选） |
-| `TC_DEPLOY_PATH` | 服务器静态目录（如 `/var/www/wanwu-h5-sdk`） |
+| `SERVER_SSH_PRIVATE_KEY` | 与 D-gen 相同的腾讯云 SSH 部署私钥 |
 
-然后把代码 `push` 到 `main` 分支即可自动校验 JS 语法并同步到腾讯云。
+然后把代码 `push` 到 `main` 分支即可自动校验 JS 语法、原子替换 `/var/www/h5.17design.fun` 并重载 Nginx。
+
+首次上线时请在域名解析处添加：
+- A 记录：`h5.17design.fun` → `49.235.121.231`
+- 服务器上执行一次 HTTPS 证书签发（如 `sudo certbot --nginx -d h5.17design.fun`），之后后续部署不会覆盖你的 TLS 配置。
 
 ## 后续迁回公司蝶发服务器
 

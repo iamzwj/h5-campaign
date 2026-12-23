@@ -2,13 +2,25 @@ name: Deploy to Tencent Cloud
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: h5-campaign-production
+  cancel-in-progress: true
 
 jobs:
   deploy:
+    name: Deploy h5.17design.fun
     runs-on: ubuntu-latest
+    env:
+      SERVER_HOST: 49.235.121.231
+      SERVER_USER: ubuntu
+      SITE_DOMAIN: h5.17design.fun
+      SITE_DIR: /var/www/h5.17design.fun
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,13 +31,98 @@ jobs:
           node --check h5/config/activities.js
           node --check h5/app.js
 
-      - name: Deploy static files via SCP
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.TC_HOST }}
-          username: ${{ secrets.TC_USER }}
-          key: ${{ secrets.TC_SSH_KEY }}
-          port: ${{ secrets.TC_PORT || 22 }}
-          source: "index.html,sdk,h5,demo-host"
-          target: ${{ secrets.TC_DEPLOY_PATH }}
-          rm: false
+      - name: Configure SSH
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "${{ secrets.SERVER_SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+      - name: Package static release
+        run: |
+          tar -czf release.tar.gz index.html sdk h5 demo-host
+
+      - name: Upload release archive
+        run: |
+          scp -i ~/.ssh/id_ed25519 release.tar.gz "$SERVER_USER@$SERVER_HOST:/tmp/h5-campaign-release.tar.gz"
+
+      - name: Deploy static files and configure Nginx
+        run: |
+          ssh -i ~/.ssh/id_ed25519 "$SERVER_USER@$SERVER_HOST" <<'REMOTE'
+            set -euo pipefail
+            exec 9>/tmp/h5-campaign-deploy.lock
+            flock -x 9
+
+            SITE_DOMAIN=h5.17design.fun
+            SITE_DIR=/var/www/h5.17design.fun
+            ARCHIVE=/tmp/h5-campaign-release.tar.gz
+
+            # Release to a staging dir first, then atomically swap into place.
+            sudo rm -rf "${SITE_DIR}.next"
+            sudo mkdir -p "${SITE_DIR}.next"
+            sudo tar -xzf "$ARCHIVE" -C "${SITE_DIR}.next"
+            rm -f "$ARCHIVE"
+            test -s "${SITE_DIR}.next/index.html"
+            test -s "${SITE_DIR}.next/sdk/wanwu-h5-sdk.js"
+            sudo chmod -R a+rX "${SITE_DIR}.next"
+
+            sudo rm -rf "${SITE_DIR}.previous"
+            if [ -d "$SITE_DIR" ]; then sudo mv "$SITE_DIR" "${SITE_DIR}.previous"; fi
+            sudo mv "${SITE_DIR}.next" "$SITE_DIR"
+            sudo rm -rf "${SITE_DIR}.previous"
+
+            # Create Nginx vhost only if it does not exist yet (keeps existing TLS config intact).
+            nginx_site="/etc/nginx/sites-available/${SITE_DOMAIN}"
+            if [ ! -f "$nginx_site" ]; then
+              sudo tee "$nginx_site" >/dev/null <<'NGINX'
+server {
+    listen 80;
+    server_name h5.17design.fun;
+
+    root /var/www/h5.17design.fun;
+    index index.html;
+
+    location /sdk/ {
+        add_header Access-Control-Allow-Origin * always;
+        add_header Cache-Control "public, max-age=300";
+    }
+
+    location /h5/ {
+        add_header X-Frame-Options "" always;
+        add_header Cache-Control "no-cache";
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+NGINX
+              sudo ln -sf "$nginx_site" "/etc/nginx/sites-enabled/${SITE_DOMAIN}"
+            fi
+
+            sudo nginx -t
+            sudo systemctl reload nginx
+            sudo systemctl is-active --quiet nginx
+
+            # Local sanity check
+            curl --fail --silent --show-error --connect-timeout 5 --max-time 10 \
+              --resolve "${SITE_DOMAIN}:80:127.0.0.1" \
+              "http://${SITE_DOMAIN}/" >/dev/null
+            echo "Local Nginx check passed for ${SITE_DOMAIN}."
+          REMOTE
+
+      - name: Verify public endpoint
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent --show-error --location --connect-timeout 10 --max-time 20 "https://h5.17design.fun/" >/dev/null 2>&1; then
+              echo "Public HTTPS check passed: https://h5.17design.fun/"
+              exit 0
+            fi
+            if curl --fail --silent --show-error --connect-timeout 10 --max-time 20 "http://h5.17design.fun/" >/dev/null 2>&1; then
+              echo "Public HTTP check passed: http://h5.17design.fun/ (run certbot on server to enable HTTPS)"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Public check failed after 5 attempts. Confirm DNS A record for h5.17design.fun -> 49.235.121.231." >&2
+          exit 1
