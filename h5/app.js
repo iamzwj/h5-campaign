@@ -314,31 +314,31 @@
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // 1. 外层金属琥珀金环
+    // 1. 外层嫩黄绿金属环（万科物业 #8DC21F / #C8DC88）
     var goldGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    goldGrad.addColorStop(0, '#FFE066');
-    goldGrad.addColorStop(0.28, '#F5B400');
-    goldGrad.addColorStop(0.55, '#FFF3B0');
-    goldGrad.addColorStop(0.82, '#D49400');
-    goldGrad.addColorStop(1, '#FFE066');
+    goldGrad.addColorStop(0, '#C8DC88');
+    goldGrad.addColorStop(0.28, '#8DC21F');
+    goldGrad.addColorStop(0.55, '#E8F2C2');
+    goldGrad.addColorStop(0.82, '#6A9A12');
+    goldGrad.addColorStop(1, '#C8DC88');
     ctx.beginPath();
     ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
     ctx.fillStyle = goldGrad;
     ctx.fill();
 
-    // 2. 万科物业森绿内圈跑马灯槽
+    // 2. 深橄榄绿内圈跑马灯槽
     ctx.beginPath();
     ctx.arc(cx, cy, outerR - 6, 0, Math.PI * 2);
-    ctx.fillStyle = '#004D32';
+    ctx.fillStyle = '#344D07';
     ctx.fill();
 
-    // 3. 盘面底托暖金环
+    // 3. 盘面底托嫩黄绿环
     ctx.beginPath();
     ctx.arc(cx, cy, bezelInnerR + 1, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFE066';
+    ctx.fillStyle = '#C8DC88';
     ctx.fill();
 
-    // 4. 高对比度黄绿交替扇区（万科物业配色）
+    // 4. 高对比度万科物业黄绿交替扇区
     prizes.forEach(function (p, i) {
       var start = angleRad + i * slice;
       var end = start + slice;
@@ -346,14 +346,14 @@
 
       var sGrad = ctx.createRadialGradient(cx, cy, 36, cx, cy, sliceR);
       if (p.type === 'service') {
-        sGrad.addColorStop(0, '#FFFBEB');
-        sGrad.addColorStop(1, '#FFE066');
+        sGrad.addColorStop(0, '#F6FBE5');
+        sGrad.addColorStop(1, '#C8DC88');
       } else if (i % 2 === 0) {
         sGrad.addColorStop(0, '#FFFFFF');
-        sGrad.addColorStop(1, '#FFF3C4');
+        sGrad.addColorStop(1, '#EDF5D4');
       } else {
         sGrad.addColorStop(0, '#FFFFFF');
-        sGrad.addColorStop(1, '#D1F2E3');
+        sGrad.addColorStop(1, '#E2F3DF');
       }
 
       ctx.beginPath();
@@ -363,7 +363,7 @@
       ctx.fillStyle = sGrad;
       ctx.fill();
 
-      ctx.strokeStyle = '#F5B400';
+      ctx.strokeStyle = '#8DC21F';
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
@@ -377,7 +377,7 @@
       ctx.rotate(Math.PI / 2);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = p.type === 'none' ? '#5D7067' : '#004D32';
+      ctx.fillStyle = p.type === 'none' ? '#6E7667' : '#2D4405';
       ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
       var text = p.label.length > 5 ? p.label.slice(0, 5) : p.label;
       ctx.fillText(text, 0, -(sliceR - 86));

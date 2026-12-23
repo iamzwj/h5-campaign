@@ -10,16 +10,16 @@ window.WW_ACTIVITIES = {
     subtitle: '签到领体验 · 转盘抽福利 · 一键预约上门服务',
     schedule: '每月第 2 周周六 · 模拟演示',
     communityDefault: '成都 · 万科城臻园（演示）',
-    primaryColor: '#007B4F',
+    primaryColor: '#8DC21F',
     checkinRewards: [1, 2, 4, 8, 16, 32, 64],
     wheelCost: 5,
     prizes: [
-      { id: 'p1', label: '10 云朵', type: 'cloud', amount: 10, color: '#FFF8E1', text: '#005C3B', weight: 28 },
-      { id: 'p2', label: '免费磨刀券', type: 'coupon', desc: '线下展位凭码核销', color: '#E6F6F0', text: '#005C3B', weight: 18 },
-      { id: 'p3', label: '谢谢参与', type: 'none', color: '#F1F5F3', text: '#5D7067', weight: 18 },
-      { id: 'p4', label: '半价洗油烟机', type: 'coupon', desc: '住这儿·家服 5 折券', color: '#FFF3C4', text: '#7A5200', weight: 12 },
-      { id: 'p5', label: '5 云朵', type: 'cloud', amount: 5, color: '#E6F6F0', text: '#005C3B', weight: 14 },
-      { id: 'p6', label: '0元深度保洁', type: 'service', desc: '3小时全屋保洁体验（限量）', color: '#D1FAE5', text: '#065F46', weight: 10 }
+      { id: 'p1', label: '10 云朵', type: 'cloud', amount: 10, color: '#F3F8E4', text: '#3A5409', weight: 28 },
+      { id: 'p2', label: '免费磨刀券', type: 'coupon', desc: '线下展位凭码核销', color: '#EBF7EA', text: '#2C5C29', weight: 18 },
+      { id: 'p3', label: '谢谢参与', type: 'none', color: '#F4F4F5', text: '#6E7667', weight: 18 },
+      { id: 'p4', label: '半价洗油烟机', type: 'coupon', desc: '住这儿·家服 5 折券', color: '#E8F2C2', text: '#3A5409', weight: 12 },
+      { id: 'p5', label: '5 云朵', type: 'cloud', amount: 5, color: '#EBF7EA', text: '#2C5C29', weight: 14 },
+      { id: 'p6', label: '0元深度保洁', type: 'service', desc: '3小时全屋保洁体验（限量）', color: '#DDF0AE', text: '#344D07', weight: 10 }
     ],
     services: [
       { id: 'svc-clean', name: '油烟机深度清洗', tag: '家服专场', desc: '高温蒸汽拆洗，模拟券后 ¥79', slots: ['周六 09:30', '周六 14:00', '周日 10:00'] },

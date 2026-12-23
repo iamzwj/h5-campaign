@@ -6,15 +6,18 @@
   <title>万科物业 · 幸福社区 H5 SDK 化嵌入演示</title>
   <style>
     :root {
-      --green: #007B4F;
-      --green-dark: #004D32;
-      --green-bright: #00A86B;
-      --yellow: #F5B400;
-      --yellow-light: #FFE066;
-      --bg: #F3F6F4;
-      --ink: #10211A;
-      --mute: #53685E;
-      --line: rgba(0, 77, 50, 0.10);
+      /* 万科物业 D-Gen 官方品牌色（取自 vanke-property-color.png） */
+      --green: #8DC21F;
+      --green-dark: #4F720B;
+      --green-deep: #344D07;
+      --green-mid: #54B050;
+      --yellow: #C8DC88;
+      --yellow-light: #E8F2C2;
+      --brand-gray: #9E9E9F;
+      --bg: #F6F8F3;
+      --ink: #1F2617;
+      --mute: #6E7667;
+      --line: rgba(31, 38, 23, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -93,9 +96,9 @@
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(460px 280px at 92% 18%, rgba(245, 180, 0, 0.30), transparent 68%),
-        linear-gradient(132deg, #003D27 0%, #006B44 58%, #008A58 100%);
-      box-shadow: 0 22px 48px -14px rgba(0, 77, 50, 0.42);
+        radial-gradient(460px 280px at 92% 18%, rgba(200, 220, 136, 0.42), transparent 68%),
+        linear-gradient(132deg, #2D4405 0%, #5B820F 54%, #8DC21F 100%);
+      box-shadow: 0 22px 48px -14px rgba(58, 84, 9, 0.36);
       margin-bottom: 24px;
     }
     .hero::after {
@@ -333,9 +336,9 @@
   <div class="wrap">
     <header class="nav">
       <div class="brand">
-        <div class="brand-mark">万</div>
-        <div class="brand-text">
-          <strong>万科物业 · 幸福社区</strong>
+        <img src="./h5/assets/vanke-property-color.png" alt="万科物业" style="height:26px;width:auto;display:block;" />
+        <div class="brand-text" style="border-left:1px solid #DBDCDC;padding-left:10px;">
+          <strong>幸福社区</strong>
           <span>公司服务能力 H5 SDK 化嵌入演示</span>
         </div>
       </div>

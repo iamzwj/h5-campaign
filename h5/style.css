@@ -1,24 +1,27 @@
 :root {
-  /* 万科物业经典黄绿配色 */
-  --primary: #007B4F;
-  --primary-dark: #005C3B;
-  --primary-soft: rgba(0, 123, 79, 0.10);
-  --primary-ring: rgba(0, 123, 79, 0.24);
-  --accent: #F5B400;
-  --accent-soft: #FFF8E1;
-  --teal: #008A64;
-  --teal-soft: #E6F6F0;
-  --amber: #C48A00;
-  --amber-soft: #FFF8E1;
-  --ink: #10211A;
-  --ink-2: #2D4037;
-  --mute: #5D7067;
-  --soft: #8EA097;
-  --line: rgba(0, 77, 50, 0.08);
-  --bg: #F3F6F4;
+  /* 万科物业 D-Gen 官方品牌色（取自 vanke-property-color.png） */
+  --primary: #8DC21F;
+  --primary-dark: #5B820F;
+  --primary-deep: #3A5409;
+  --primary-soft: rgba(141, 194, 31, 0.14);
+  --primary-ring: rgba(141, 194, 31, 0.34);
+  --accent: #C8DC88;
+  --accent-soft: #F3F8E4;
+  --teal: #54B050;
+  --teal-soft: #EBF7EA;
+  --amber: #7A9E12;
+  --amber-soft: #F4F8E6;
+  --brand-gray: #9E9E9F;
+  --brand-gray-light: #DBDCDC;
+  --ink: #1F2617;
+  --ink-2: #414A38;
+  --mute: #6E7667;
+  --soft: #9E9E9F;
+  --line: rgba(31, 38, 23, 0.08);
+  --bg: #F6F8F3;
   --card: #FFFFFF;
-  --shadow-sm: 0 2px 10px rgba(0, 62, 40, 0.045);
-  --shadow-md: 0 10px 28px rgba(0, 62, 40, 0.085);
+  --shadow-sm: 0 2px 10px rgba(45, 62, 16, 0.045);
+  --shadow-md: 0 10px 28px rgba(45, 62, 16, 0.085);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -61,16 +64,17 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: linear-gradient(135deg, #007B4F, #00A86B);
-  color: #FFE066;
+  background: linear-gradient(135deg, #8DC21F, #54B050);
+  color: #fff;
   font-size: 15px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  box-shadow: 0 4px 12px rgba(0, 123, 79, 0.28);
+  box-shadow: 0 4px 12px rgba(141, 194, 31, 0.34);
 }
+.brand-logo-img { height: 22px; width: auto; display: block; object-fit: contain; }
 .brand-stack { display: flex; flex-direction: column; min-width: 0; }
 .brand-stack strong { font-size: 15px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
 .loc-picker { display: flex; align-items: center; gap: 3px; color: var(--mute); margin-top: 1px; }
@@ -90,8 +94,8 @@ body {
 .cloud-chip {
   border: 1px solid var(--primary-ring);
   cursor: pointer;
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--accent-soft);
+  color: var(--primary-dark);
   padding: 6px 11px;
   border-radius: 999px;
   font-size: 12.5px;
@@ -132,35 +136,35 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Hero 主视觉卡片（万科物业黄绿 + 专属插画背景 + 左侧可读性遮罩） */
+/* Hero 主视觉卡片（万科物业正宗黄绿 #8DC21F + 专属插画背景 + 可读性遮罩） */
 .hero-ip {
   position: relative;
   overflow: hidden;
   border-radius: 22px;
   padding: 19px 18px 16px;
   color: #fff;
-  background-color: #006B44;
+  background-color: #6B9714;
   background-image:
-    linear-gradient(96deg, rgba(0, 66, 42, 0.94) 0%, rgba(0, 108, 69, 0.78) 52%, rgba(0, 123, 79, 0.18) 100%),
+    linear-gradient(96deg, rgba(58, 84, 9, 0.94) 0%, rgba(107, 151, 20, 0.78) 52%, rgba(141, 194, 31, 0.18) 100%),
     url("./assets/banner-bianmin.jpg");
   background-size: cover;
   background-position: right center;
-  box-shadow: 0 16px 34px -8px rgba(0, 107, 68, 0.36);
+  box-shadow: 0 16px 34px -8px rgba(91, 130, 15, 0.34);
   transition: background-image 0.35s ease, box-shadow 0.35s ease;
 }
 .hero-ip.ip-senior {
-  background-color: #007B55;
+  background-color: #4A8F46;
   background-image:
-    linear-gradient(96deg, rgba(0, 68, 48, 0.94) 0%, rgba(0, 118, 82, 0.76) 52%, rgba(0, 138, 100, 0.16) 100%),
+    linear-gradient(96deg, rgba(44, 92, 41, 0.94) 0%, rgba(84, 176, 80, 0.74) 54%, rgba(84, 176, 80, 0.18) 100%),
     url("./assets/banner-senior.jpg");
-  box-shadow: 0 16px 34px -8px rgba(0, 118, 82, 0.36);
+  box-shadow: 0 16px 34px -8px rgba(84, 176, 80, 0.34);
 }
 .hero-ip.ip-cloud {
-  background-color: #006B44;
+  background-color: #6B9714;
   background-image:
-    radial-gradient(240px 180px at 90% 25%, rgba(255, 224, 102, 0.55) 0%, transparent 72%),
-    linear-gradient(122deg, rgba(0, 66, 42, 0.96) 0%, rgba(0, 107, 68, 0.88) 54%, rgba(217, 155, 0, 0.78) 100%);
-  box-shadow: 0 16px 34px -8px rgba(180, 130, 0, 0.34);
+    radial-gradient(240px 180px at 90% 25%, rgba(200, 220, 136, 0.65) 0%, transparent 72%),
+    linear-gradient(122deg, rgba(58, 84, 9, 0.95) 0%, rgba(141, 194, 31, 0.92) 60%, rgba(200, 220, 136, 0.85) 100%);
+  box-shadow: 0 16px 34px -8px rgba(141, 194, 31, 0.36);
 }
 .hero-ip-desc {
   position: relative;
@@ -244,8 +248,8 @@ body {
 .hero-ip-date { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
 .hero-ip-loc { font-size: 11px; opacity: 0.85; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hero-cta {
-  background: linear-gradient(135deg, #FFE066 0%, #F5B400 100%);
-  color: #10211A;
+  background: #FFFFFF;
+  color: var(--primary-deep);
   border: 0;
   border-radius: 10px;
   padding: 9px 14px;
@@ -254,11 +258,11 @@ body {
   white-space: nowrap;
   flex: none;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
   transition: transform 0.15s ease;
 }
-.hero-ip.ip-senior .hero-cta { color: #10211A; }
-.hero-ip.ip-cloud .hero-cta { color: #10211A; }
+.hero-ip.ip-senior .hero-cta { color: #2C5C29; }
+.hero-ip.ip-cloud .hero-cta { color: #3A5409; }
 .hero-cta:active { transform: scale(0.96); }
 
 /* 区块标题 */
@@ -297,13 +301,13 @@ body {
   justify-content: center;
   margin-bottom: 5px;
 }
-.ip-ico.blue { background: #EBF3FF; color: #0B57D0; }
-.ip-ico.teal { background: #E7F7F1; color: #0D7A5F; }
-.ip-ico.amber { background: #FFF2E2; color: #C2590A; }
+.ip-ico.blue { background: #F0F7DF; color: #5B820F; }
+.ip-ico.teal { background: #EBF7EA; color: #3F913B; }
+.ip-ico.amber { background: #F4F8E6; color: #7A9E12; }
 .ip-name { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
-.ip-when { font-size: 10.5px; font-weight: 700; color: var(--primary); }
-.ip-card[data-ip="senior"] .ip-when { color: #0D7A5F; }
-.ip-card[data-ip="cloud"] .ip-when { color: #C2590A; }
+.ip-when { font-size: 10.5px; font-weight: 700; color: #5B820F; }
+.ip-card[data-ip="senior"] .ip-when { color: #3F913B; }
+.ip-card[data-ip="cloud"] .ip-when { color: #7A9E12; }
 .ip-desc { font-size: 10px; color: var(--mute); line-height: 1.3; margin-top: 1px; }
 
 /* 通用卡片 */
@@ -341,8 +345,8 @@ body {
 .btn:active { transform: scale(0.97); }
 .btn-sm { padding: 7px 13px; font-size: 12px; border-radius: 999px; white-space: nowrap; }
 .btn-flex { flex: 1; }
-.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 14px -4px var(--primary-ring); }
-.btn-primary:disabled { background: #CBD5E1; color: #64748B; box-shadow: none; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(135deg, #8DC21F, #6FA014); color: #fff; box-shadow: 0 6px 14px -4px rgba(141, 194, 31, 0.45); }
+.btn-primary:disabled { background: #DBDCDC; color: #8A8A8C; box-shadow: none; cursor: not-allowed; }
 .btn-soft { background: #F1F5F9; color: var(--ink-2); }
 .btn-row { display: flex; gap: 9px; margin-top: 12px; }
 
@@ -368,10 +372,10 @@ body {
   margin-bottom: 2px;
 }
 .day-cell.done {
-  background: linear-gradient(180deg, #008A58 0%, #006B44 100%);
+  background: linear-gradient(180deg, #8DC21F 0%, #6A9A12 100%);
   border-color: transparent;
-  color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 5px 12px -3px rgba(0, 123, 79, 0.34);
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 5px 12px -3px rgba(141, 194, 31, 0.40);
 }
 .day-cell.done strong { color: #fff; }
 
@@ -422,8 +426,8 @@ body {
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  border: 4px solid #FFE066;
-  background: radial-gradient(circle at 32% 28%, #00A86B 0%, #007B4F 58%, #005234 100%);
+  border: 4px solid #C8DC88;
+  background: radial-gradient(circle at 32% 28%, #A5D62C 0%, #8DC21F 54%, #5B820F 100%);
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -433,9 +437,9 @@ body {
   cursor: pointer;
   z-index: 7;
   box-shadow:
-    0 0 0 4px #FFF9E6,
-    0 10px 24px rgba(0, 82, 52, 0.45),
-    inset 0 2px 6px rgba(255, 255, 255, 0.35);
+    0 0 0 4px #FFFFFF,
+    0 10px 24px rgba(91, 130, 15, 0.42),
+    inset 0 2px 6px rgba(255, 255, 255, 0.38);
   transition: transform 0.14s ease, filter 0.14s ease;
 }
 .wheel-center:hover { filter: brightness(1.05); }
@@ -612,8 +616,8 @@ body {
   border-radius: 22px;
   padding: 18px;
   color: #fff;
-  background: linear-gradient(135deg, #004D32 0%, #007B4F 70%, #D99B00 140%);
-  box-shadow: 0 14px 30px -8px rgba(0, 77, 50, 0.42);
+  background: linear-gradient(135deg, #3A5409 0%, #6A9A12 58%, #8DC21F 100%);
+  box-shadow: 0 14px 30px -8px rgba(58, 84, 9, 0.40);
 }
 .mine-sheen {
   position: absolute;
