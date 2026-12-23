@@ -46,7 +46,7 @@ jobs:
         run: |
           scp -i ~/.ssh/id_ed25519 release.tar.gz "$SERVER_USER@$SERVER_HOST:/tmp/h5-campaign-release.tar.gz"
 
-      - name: Deploy static files and configure Nginx
+      - name: Deploy static files and reload Nginx
         run: |
           ssh -i ~/.ssh/id_ed25519 "$SERVER_USER@$SERVER_HOST" <<'REMOTE'
             set -euo pipefail
@@ -56,6 +56,8 @@ jobs:
             SITE_DOMAIN=h5.17design.fun
             SITE_DIR=/var/www/h5.17design.fun
             ARCHIVE=/tmp/h5-campaign-release.tar.gz
+            CERT_FULL="/etc/letsencrypt/live/${SITE_DOMAIN}/fullchain.pem"
+            CERT_KEY="/etc/letsencrypt/live/${SITE_DOMAIN}/privkey.pem"
 
             # Release to a staging dir first, then atomically swap into place.
             sudo rm -rf "${SITE_DIR}.next"
@@ -71,13 +73,21 @@ jobs:
             sudo mv "${SITE_DIR}.next" "$SITE_DIR"
             sudo rm -rf "${SITE_DIR}.previous"
 
-            # Create Nginx vhost only if it does not exist yet (keeps existing TLS config intact).
+            # Write dedicated vhost using existing Certbot certificate if present.
             nginx_site="/etc/nginx/sites-available/${SITE_DOMAIN}"
-            if [ ! -f "$nginx_site" ]; then
+            if [ -f "$CERT_FULL" ] && [ -f "$CERT_KEY" ]; then
               printf '%s\n' \
                 'server {' \
                 '    listen 80;' \
                 '    server_name h5.17design.fun;' \
+                '    return 301 https://$host$request_uri;' \
+                '}' \
+                '' \
+                'server {' \
+                '    listen 443 ssl http2;' \
+                '    server_name h5.17design.fun;' \
+                "    ssl_certificate ${CERT_FULL};" \
+                "    ssl_certificate_key ${CERT_KEY};" \
                 '' \
                 '    root /var/www/h5.17design.fun;' \
                 '    index index.html;' \
@@ -96,38 +106,36 @@ jobs:
                 '        try_files $uri $uri/ =404;' \
                 '    }' \
                 '}' | sudo tee "$nginx_site" >/dev/null
-              sudo ln -sf "$nginx_site" "/etc/nginx/sites-enabled/${SITE_DOMAIN}"
             else
-              # If Certbot created the vhost before the first deploy, ensure root points to SITE_DIR (preserve all TLS lines).
-              if sudo grep -q 'root /var/www/html;' "$nginx_site"; then
-                sudo sed -i 's|root /var/www/html;|root /var/www/h5.17design.fun;|g' "$nginx_site"
-              fi
+              printf '%s\n' \
+                'server {' \
+                '    listen 80;' \
+                '    server_name h5.17design.fun;' \
+                '' \
+                '    root /var/www/h5.17design.fun;' \
+                '    index index.html;' \
+                '' \
+                '    location / {' \
+                '        try_files $uri $uri/ =404;' \
+                '    }' \
+                '}' | sudo tee "$nginx_site" >/dev/null
             fi
+            sudo ln -sf "$nginx_site" "/etc/nginx/sites-enabled/${SITE_DOMAIN}"
 
             sudo nginx -t
             sudo systemctl reload nginx
             sudo systemctl is-active --quiet nginx
-
-            # Local sanity check (follow HTTP->HTTPS redirect if Certbot enabled it)
-            curl --fail --silent --show-error --location --connect-timeout 5 --max-time 10 \
-              --resolve "${SITE_DOMAIN}:80:127.0.0.1" \
-              --resolve "${SITE_DOMAIN}:443:127.0.0.1" \
-              "http://${SITE_DOMAIN}/sdk/wanwu-h5-sdk.js" >/dev/null
-            echo "Local Nginx check passed for ${SITE_DOMAIN}."
+            echo "Files deployed to ${SITE_DIR} and Nginx reloaded."
           REMOTE
 
       - name: Verify public endpoint
         run: |
           for attempt in 1 2 3 4 5; do
-            if curl --fail --silent --show-error --location --connect-timeout 10 --max-time 20 "https://h5.17design.fun/" >/dev/null 2>&1; then
-              echo "Public HTTPS check passed: https://h5.17design.fun/"
-              exit 0
-            fi
-            if curl --fail --silent --show-error --connect-timeout 10 --max-time 20 "http://h5.17design.fun/" >/dev/null 2>&1; then
-              echo "Public HTTP check passed: http://h5.17design.fun/ (run certbot on server to enable HTTPS)"
+            if curl --fail --silent --show-error --connect-timeout 10 --max-time 20 "https://h5.17design.fun/sdk/wanwu-h5-sdk.js" >/dev/null; then
+              echo "Public HTTPS check passed: https://h5.17design.fun/sdk/wanwu-h5-sdk.js"
               exit 0
             fi
             sleep 3
           done
-          echo "Public check failed after 5 attempts. Confirm DNS A record for h5.17design.fun -> 49.235.121.231." >&2
+          echo "Public check failed for https://h5.17design.fun/sdk/wanwu-h5-sdk.js" >&2
           exit 1
