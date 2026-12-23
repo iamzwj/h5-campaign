@@ -112,12 +112,24 @@
           </div>
           <div class="wheel-stage">
             <div class="wheel-wrap">
+              <div class="wheel-aura" aria-hidden="true"></div>
               <div class="wheel-pointer" aria-hidden="true">
-                <svg width="26" height="28" viewBox="0 0 26 28"><path d="M13 27L2 6a2 2 0 0 1 1.7-3h18.6A2 2 0 0 1 24 6L13 27z" fill="#EF4444" stroke="#fff" stroke-width="2"/></svg>
+                <svg width="34" height="38" viewBox="0 0 34 38">
+                  <defs>
+                    <linearGradient id="ptrGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FF5A5F"/>
+                      <stop offset="55%" stop-color="#E11D48"/>
+                      <stop offset="100%" stop-color="#9F1239"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M17 36L4 12a10 10 0 1 1 26 0L17 36z" fill="url(#ptrGrad)" stroke="#FDE68A" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="17" cy="11.5" r="4.2" fill="#FEF3C7"/>
+                </svg>
               </div>
-              <canvas id="wheelCanvas" width="320" height="320"></canvas>
-              <button class="wheel-center" id="spinBtn" type="button"><span>抽奖</span><small>-5 云朵</small></button>
+              <canvas id="wheelCanvas" width="520" height="520"></canvas>
+              <button class="wheel-center" id="spinBtn" type="button"><span>GO</span><small>-5 云朵</small></button>
             </div>
+            <div class="wheel-pedestal" aria-hidden="true"></div>
           </div>
         </section>
       </div>

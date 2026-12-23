@@ -243,63 +243,176 @@
     renderRecords('orderList', 'orderCountBadge', state.orders, '条记录');
   }
 
-  function drawWheel(angleRad) {
+  function drawSliceIcon(ctx, type, dist) {
+    ctx.save();
+    ctx.translate(dist, 0);
+    ctx.rotate(Math.PI / 2);
+    if (type === 'cloud') {
+      // 云朵金币图标
+      ctx.beginPath();
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
+      ctx.fillStyle = '#F59E0B';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#FEF3C7';
+      ctx.stroke();
+      ctx.fillStyle = '#FFFBEB';
+      ctx.font = '800 13px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('云', 0, 0.5);
+    } else if (type === 'coupon') {
+      // 精致优惠券票据
+      ctx.fillStyle = '#E11D48';
+      ctx.beginPath();
+      ctx.roundRect(-14, -10, 28, 20, 4);
+      ctx.fill();
+      ctx.fillStyle = '#FFF1F2';
+      ctx.font = '800 11px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('券', 0, 0.5);
+    } else if (type === 'service') {
+      // 礼盒图标
+      ctx.fillStyle = '#7C3AED';
+      ctx.beginPath();
+      ctx.roundRect(-12, -10, 24, 20, 4);
+      ctx.fill();
+      ctx.fillStyle = '#FDE68A';
+      ctx.fillRect(-2.5, -10, 5, 20);
+      ctx.fillRect(-12, -2.5, 24, 5);
+    } else {
+      // 笑脸/谢谢参与
+      ctx.beginPath();
+      ctx.arc(0, 0, 12, 0, Math.PI * 2);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fill();
+      ctx.fillStyle = '#475569';
+      ctx.beginPath();
+      ctx.arc(-4, -3, 1.8, 0, Math.PI * 2);
+      ctx.arc(4, -3, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 1.5, 4.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawWheel(angleRad, pulse) {
     var canvas = $('wheelCanvas');
     var ctx = canvas.getContext('2d');
-    var cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 10;
+    var cx = canvas.width / 2, cy = canvas.height / 2;
+    var outerR = cx - 4;
+    var bezelInnerR = outerR - 30;
+    var sliceR = bezelInnerR - 6;
     var prizes = activity.prizes;
     var slice = (Math.PI * 2) / prizes.length;
-    var primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0B57D0';
+    var phase = pulse ? 1 : 0;
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // 外层金属感装饰环
-    var rimGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    rimGrad.addColorStop(0, primary);
-    rimGrad.addColorStop(0.5, '#1E293B');
-    rimGrad.addColorStop(1, primary);
+    // 1. 外层金属琥珀金环
+    var goldGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    goldGrad.addColorStop(0, '#FFE066');
+    goldGrad.addColorStop(0.28, '#F5B400');
+    goldGrad.addColorStop(0.55, '#FFF3B0');
+    goldGrad.addColorStop(0.82, '#D49400');
+    goldGrad.addColorStop(1, '#FFE066');
     ctx.beginPath();
-    ctx.arc(cx, cy, radius + 9, 0, Math.PI * 2);
-    ctx.fillStyle = rimGrad;
+    ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+    ctx.fillStyle = goldGrad;
     ctx.fill();
 
-    // 内圈白边
+    // 2. 万科物业森绿内圈跑马灯槽
     ctx.beginPath();
-    ctx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.arc(cx, cy, outerR - 6, 0, Math.PI * 2);
+    ctx.fillStyle = '#004D32';
     ctx.fill();
 
+    // 3. 盘面底托暖金环
+    ctx.beginPath();
+    ctx.arc(cx, cy, bezelInnerR + 1, 0, Math.PI * 2);
+    ctx.fillStyle = '#FFE066';
+    ctx.fill();
+
+    // 4. 高对比度黄绿交替扇区（万科物业配色）
     prizes.forEach(function (p, i) {
-      var start = angleRad + i * slice, end = start + slice;
+      var start = angleRad + i * slice;
+      var end = start + slice;
+      var mid = start + slice / 2;
+
+      var sGrad = ctx.createRadialGradient(cx, cy, 36, cx, cy, sliceR);
+      if (p.type === 'service') {
+        sGrad.addColorStop(0, '#FFFBEB');
+        sGrad.addColorStop(1, '#FFE066');
+      } else if (i % 2 === 0) {
+        sGrad.addColorStop(0, '#FFFFFF');
+        sGrad.addColorStop(1, '#FFF3C4');
+      } else {
+        sGrad.addColorStop(0, '#FFFFFF');
+        sGrad.addColorStop(1, '#D1F2E3');
+      }
+
       ctx.beginPath();
       ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, radius - 3, start, end);
+      ctx.arc(cx, cy, sliceR, start, end);
       ctx.closePath();
-      ctx.fillStyle = p.color;
+      ctx.fillStyle = sGrad;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.95)';
+
+      ctx.strokeStyle = '#F5B400';
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
+      // 扇区内图标 + 清晰文字
       ctx.save();
       ctx.translate(cx, cy);
-      ctx.rotate(start + slice / 2);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = p.text;
-      ctx.font = '700 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
-      ctx.fillText(p.label, radius - 22, 5);
+      ctx.rotate(mid);
+
+      drawSliceIcon(ctx, p.type, sliceR - 46);
+
+      ctx.rotate(Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = p.type === 'none' ? '#5D7067' : '#004D32';
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+      var text = p.label.length > 5 ? p.label.slice(0, 5) : p.label;
+      ctx.fillText(text, 0, -(sliceR - 86));
+      if (p.label.length > 5) {
+        ctx.font = '700 17px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+        ctx.fillText(p.label.slice(5), 0, -(sliceR - 110));
+      }
       ctx.restore();
     });
 
-    // 外环灯珠点缀
-    for (var d = 0; d < 18; d++) {
-      var a = (Math.PI * 2 * d) / 18;
-      var lx = cx + Math.cos(a) * (radius + 4);
-      var ly = cy + Math.sin(a) * (radius + 4);
+    // 5. 外环 24 颗跑马灯珠
+    for (var d = 0; d < 24; d++) {
+      var a = (Math.PI * 2 * d) / 24;
+      var lx = cx + Math.cos(a) * (outerR - 18);
+      var ly = cy + Math.sin(a) * (outerR - 18);
+      var lit = (d + phase) % 2 === 0;
       ctx.beginPath();
-      ctx.arc(lx, ly, 2.6, 0, Math.PI * 2);
-      ctx.fillStyle = d % 2 === 0 ? '#FDE68A' : 'rgba(255,255,255,0.85)';
+      ctx.arc(lx, ly, lit ? 5.5 : 4, 0, Math.PI * 2);
+      if (lit) {
+        ctx.shadowColor = '#FDE68A';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#FEF08A';
+      } else {
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      }
       ctx.fill();
     }
+    ctx.shadowBlur = 0;
+
+    // 6. 中心内盘高光圈
+    ctx.beginPath();
+    ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.75)';
+    ctx.fill();
   }
 
   function requireAuth(action) {

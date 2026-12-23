@@ -3,89 +3,421 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>公司服务能力 H5 SDK · MVP 测试工程</title>
+  <title>万科物业 · 幸福社区 H5 SDK 化嵌入演示</title>
   <style>
+    :root {
+      --green: #007B4F;
+      --green-dark: #004D32;
+      --green-bright: #00A86B;
+      --yellow: #F5B400;
+      --yellow-light: #FFE066;
+      --bg: #F3F6F4;
+      --ink: #10211A;
+      --mute: #53685E;
+      --line: rgba(0, 77, 50, 0.10);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
-      background: #F4F7FB;
-      color: #0F172A;
-      line-height: 1.65;
-      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 480px at 8% -8%, rgba(0, 168, 107, 0.10), transparent 60%),
+        radial-gradient(760px 420px at 94% 0%, rgba(245, 180, 0, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
-    .badge {
-      display: inline-block;
-      background: #FFF6E8;
-      color: #B54708;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    h1 { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
-    p.sub { color: #475569; margin-bottom: 24px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* 顶部品牌栏 */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
       margin-bottom: 24px;
     }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green), var(--green-bright));
+      color: var(--yellow-light);
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 123, 79, 0.25);
+    }
+    .brand-text strong { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+    .brand-text span { display: block; font-size: 11px; color: var(--mute); font-weight: 600; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: #E6F6F0;
+      border: 1px solid rgba(0, 123, 79, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.2);
+    }
+
+    /* 主视觉 Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      border-radius: 26px;
+      padding: 36px 34px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(460px 280px at 92% 18%, rgba(245, 180, 0, 0.30), transparent 68%),
+        linear-gradient(132deg, #003D27 0%, #006B44 58%, #008A58 100%);
+      box-shadow: 0 22px 48px -14px rgba(0, 77, 50, 0.42);
+      margin-bottom: 24px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: -60px;
+      bottom: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 224, 102, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #10211A;
+      background: linear-gradient(135deg, var(--yellow-light), var(--yellow));
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-yellow {
+      background: linear-gradient(135deg, var(--yellow-light), var(--yellow));
+      color: #10211A;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Hero 右侧代码卡 */
+    .code-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(6, 20, 15, 0.82);
+      border: 1px solid rgba(255, 224, 102, 0.22);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.30);
+    }
+    .code-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .dot.r { background: #F87171; } .dot.y { background: #FBBF24; } .dot.g { background: #34D399; }
+    .code-card pre {
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: #D1FAE5;
+      overflow-x: auto;
+    }
+    .c-k { color: #FFE066; }
+    .c-s { color: #86EFAC; }
+    .c-m { color: #94A3B8; }
+
+    /* 能力条 */
+    .caps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .cap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cap-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #E6F6F0;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+    .cap:nth-child(even) .cap-dot { background: #FFF8E1; color: #B88600; }
+
+    /* 入口卡片 */
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--yellow), var(--green));
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
     .card {
-      display: block;
+      display: flex;
+      flex-direction: column;
       text-decoration: none;
       background: #fff;
-      border: 1px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
       color: inherit;
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 16px rgba(0, 62, 40, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .card:hover {
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      border-color: rgba(0, 123, 79, 0.35);
+      box-shadow: 0 14px 30px rgba(0, 77, 50, 0.10);
     }
-    .card strong { display: block; font-size: 16px; color: #0B57D0; margin-bottom: 4px; }
-    .card span { font-size: 13px; color: #64748B; }
-    .note {
-      background: #fff;
-      border: 1px solid #E2E8F0;
-      border-radius: 12px;
-      padding: 16px 18px;
-      font-size: 13px;
-      color: #475569;
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #E6F6F0;
+      color: var(--green);
     }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: #EEF2F7;
-      padding: 1px 5px;
-      border-radius: 4px;
+    .card.is-gold .card-ico { background: #FFF8E1; color: #C28800; }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: #E6F6F0;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card.is-gold .card-tag { color: #8A5D00; background: #FFF3C4; }
+    .card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .card p { font-size: 13px; color: var(--mute); flex: 1; margin-bottom: 14px; }
+    .card-go {
       font-size: 12.5px;
+      font-weight: 800;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* SDK 底部说明栏 */
+    .sdk-bar {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--mute);
+    }
+    .sdk-bar code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #E6F6F0;
+      color: var(--green-dark);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+      .hero h1 { font-size: 25px; }
+      .caps { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">MVP 演示工程 · 仅模拟数据</span>
-    <h1>公司服务能力 H5 SDK 化嵌入</h1>
-    <p class="sub">用于先行验证 SDK 3 行挂载、iframe 隔离、主题白标、免登透传、JSBridge 事件通信及核心活动玩法（签到 / 大转盘 / 预约）。</p>
+    <header class="nav">
+      <div class="brand">
+        <div class="brand-mark">万</div>
+        <div class="brand-text">
+          <strong>万科物业 · 幸福社区</strong>
+          <span>公司服务能力 H5 SDK 化嵌入演示</span>
+        </div>
+      </div>
+      <span class="status-pill">模拟数据 · 已上线</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="kicker">MVP 演示工程 · 万科物业黄绿版</span>
+        <h1>把社区活动与权益，<br />3 行代码装进任何平台</h1>
+        <p>将「便民服务日 / 银龄暖心日 / 云朵福利日」封装为轻量 H5 SDK，支持样式隔离、白标换肤、宿主免登透传与实时事件回传。</p>
+        <div class="cta-row">
+          <a class="btn btn-yellow" href="./demo-host/index.html">
+            打开宿主联调工作台
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-glass" href="./h5/index.html?activityId=S01-2026-12-bianmin&channelCode=standalone">直接体验 H5 活动页</a>
+        </div>
+      </div>
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span style="margin-left:4px;">外部平台接入仅需 3 行</span>
+        </div>
+        <pre><code><span class="c-m">&lt;!-- 1. 引入 SDK --&gt;</span>
+&lt;<span class="c-k">script</span> src=<span class="c-s">"https://h5.17design.fun/sdk/wanwu-h5-sdk.js"</span>&gt;&lt;/<span class="c-k">script</span>&gt;
+
+<span class="c-m">&lt;!-- 2. 放置容器 --&gt;</span>
+&lt;<span class="c-k">div</span> id=<span class="c-s">"ww-activity"</span>&gt;&lt;/<span class="c-k">div</span>&gt;
+
+<span class="c-m">// 3. 一键挂载并监听中奖</span>
+WanwuSDK.<span class="c-k">mount</span>(<span class="c-s">'#ww-activity'</span>, {
+  activityId: <span class="c-s">'S01-2026-12-bianmin'</span>,
+  channelCode: <span class="c-s">'partner-bank-a'</span>,
+  onReward: (p) =&gt; console.log(p)
+});</code></pre>
+      </div>
+    </section>
+
+    <div class="caps">
+      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></span>iframe 强隔离</div>
+      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></span>渠道白标换肤</div>
+      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg></span>渐进授权免登</div>
+      <div class="cap"><span class="cap-dot"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/><path d="M10 18l-6-6 6-6"/></svg></span>JSBridge 事件流</div>
+    </div>
+
+    <div class="section-title">快速体验入口</div>
     <div class="grid">
-      <a class="card" href="./demo-host/index.html">
-        <strong>① 外部宿主模拟页（推荐先看）</strong>
-        <span>切换活动/渠道/主题色/免登透传，实时观察跨 iframe 的 JSBridge 事件日志。</span>
+      <a class="card is-gold" href="./demo-host/index.html">
+        <div class="card-top">
+          <div class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <span class="card-tag">推荐先看</span>
+        </div>
+        <h3>外部宿主模拟工作台</h3>
+        <p>模拟银行 APP、品牌小程序等平台接入，实时切换主题色、渠道和免登状态，观察跨 iframe 事件回传。</p>
+        <span class="card-go">进入工作台 →</span>
       </a>
+
       <a class="card" href="./h5/index.html?activityId=S01-2026-12-bianmin&channelCode=standalone">
-        <strong>② S01 便民服务日 H5</strong>
-        <span>独立打开移动端活动页：7 日递增签到、大转盘抽奖、服务预约。</span>
+        <div class="card-top">
+          <div class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <span class="card-tag">S01 模板</span>
+        </div>
+        <h3>便民服务日 H5 活动页</h3>
+        <p>融合原版交互：三大固定 IP 切换、7 日递增签到、黄绿金边大转盘、三步动线、口碑发帖与我的权益。</p>
+        <span class="card-go">立即体验 →</span>
       </a>
+
       <a class="card" href="./h5/index.html?activityId=S02-2026-12-cloud&channelCode=standalone">
-        <strong>③ S02 云朵福利日 H5</strong>
-        <span>JSON 配置驱动的第二套模板，验证同一套代码切换不同活动与奖池。</span>
+        <div class="card-top">
+          <div class="card-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+          <span class="card-tag">S02 模板</span>
+        </div>
+        <h3>云朵福利日 H5 活动页</h3>
+        <p>JSON 配置驱动的第二套活动模板，验证同一套代码只需改配置即可快速切换不同主会场与奖品池。</p>
+        <span class="card-go">立即体验 →</span>
       </a>
     </div>
-    <div class="note">
-      <strong>SDK 地址：</strong><code>./sdk/wanwu-h5-sdk.js</code>（零依赖原生 JS，可随子域名直接分发；后续迁移到公司蝶发服务器只需同步静态目录并替换接口地址）。
+
+    <div class="sdk-bar">
+      <div><strong>对外 SDK 地址：</strong><code>https://h5.17design.fun/sdk/wanwu-h5-sdk.js</code></div>
+      <div>零依赖原生 JS · 后续迁回公司蝶发服务器仅需同步静态目录与接口地址</div>
     </div>
   </div>
 </body>
