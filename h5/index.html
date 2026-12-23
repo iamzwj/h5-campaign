@@ -159,10 +159,74 @@
             <span class="step-badge" id="stepBadge1">待完成</span>
           </div>
           <p class="step-text">选择 1 项免费便民体验，签到即发放 <strong>便民体验卡</strong> 至「我的」。</p>
-          <div class="opt-grid cols-3" id="freeOptGrid">
-            <button type="button" class="opt active" data-free="免费磨刀">免费磨刀</button>
-            <button type="button" class="opt" data-free="手机贴膜">手机贴膜</button>
-            <button type="button" class="opt" data-free="高压洗地垫">高压洗地垫</button>
+          <div class="photo-opt-grid cols-3" id="freeOptGrid">
+            <button type="button" class="photo-opt active" data-free="免费磨刀">
+              <span class="photo-opt-check" aria-hidden="true">✓</span>
+              <span class="photo-opt-img">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bgKnife" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7FBE9"/><stop offset="100%" stop-color="#E2F0BC"/></linearGradient>
+                    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#bgKnife)"/>
+                  <ellipse cx="50" cy="76" rx="34" ry="7" fill="rgba(58,84,9,0.12)"/>
+                  <rect x="20" y="61" width="60" height="14" rx="5" fill="#9E9E9F"/>
+                  <rect x="20" y="57" width="60" height="10" rx="4" fill="#DBDCDC"/>
+                  <g transform="rotate(-22 52 44)">
+                    <path d="M18 42 Q44 36 74 44 Q58 53 18 49 Z" fill="url(#blade)" stroke="#94A3B8" stroke-width="1.5"/>
+                    <rect x="64" y="42" width="22" height="9" rx="4" fill="#5B820F"/>
+                    <circle cx="71" cy="46.5" r="1.4" fill="#E8F2C2"/>
+                    <circle cx="78" cy="46.5" r="1.4" fill="#E8F2C2"/>
+                  </g>
+                  <path d="M31 28 L33 22 L35 28 L41 30 L35 32 L33 38 L31 32 L25 30 Z" fill="#8DC21F"/>
+                  <circle cx="67" cy="24" r="3" fill="#C8DC88"/>
+                </svg>
+              </span>
+              <span class="photo-opt-name">免费磨刀</span>
+            </button>
+            <button type="button" class="photo-opt" data-free="手机贴膜">
+              <span class="photo-opt-check" aria-hidden="true">✓</span>
+              <span class="photo-opt-img">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bgFilm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2FAF1"/><stop offset="100%" stop-color="#D4EFD2"/></linearGradient>
+                    <linearGradient id="filmGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="100%" stop-color="#C8DC88" stop-opacity="0.6"/></linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#bgFilm)"/>
+                  <ellipse cx="50" cy="80" rx="26" ry="6" fill="rgba(44,92,41,0.12)"/>
+                  <rect x="28" y="21" width="38" height="58" rx="7" fill="#2D4405"/>
+                  <rect x="31" y="25" width="32" height="50" rx="5" fill="#F8FAFC"/>
+                  <rect x="42" y="27" width="10" height="3" rx="1.5" fill="#9E9E9F"/>
+                  <rect x="38" y="15" width="38" height="56" rx="7" fill="url(#filmGlass)" stroke="#8DC21F" stroke-width="2"/>
+                  <path d="M44 26 L56 18 L66 18 L44 36 Z" fill="#FFFFFF" opacity="0.65"/>
+                  <path d="M74 28 L76 23 L78 28 L83 30 L78 32 L76 37 L74 32 L69 30 Z" fill="#54B050"/>
+                </svg>
+              </span>
+              <span class="photo-opt-name">手机贴膜</span>
+            </button>
+            <button type="button" class="photo-opt" data-free="高压洗地垫">
+              <span class="photo-opt-check" aria-hidden="true">✓</span>
+              <span class="photo-opt-img">
+                <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bgMat" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6FBE8"/><stop offset="100%" stop-color="#DCEFB6"/></linearGradient>
+                    <linearGradient id="matGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8DC21F"/><stop offset="100%" stop-color="#5B820F"/></linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#bgMat)"/>
+                  <ellipse cx="50" cy="76" rx="33" ry="7" fill="rgba(58,84,9,0.12)"/>
+                  <polygon points="16,72 30,50 84,50 72,72" fill="url(#matGrad)" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                  <line x1="29" y1="58" x2="77" y2="58" stroke="#E8F2C2" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="24" y1="65" x2="73" y2="65" stroke="#E8F2C2" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M52 18 L52 38" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+                  <path d="M40 24 L46 42" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+                  <path d="M64 24 L58 42" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 4"/>
+                  <circle cx="38" cy="46" r="3" fill="#FFFFFF" stroke="#8DC21F" stroke-width="1.2"/>
+                  <circle cx="62" cy="48" r="4" fill="#FFFFFF" stroke="#54B050" stroke-width="1.2"/>
+                  <circle cx="50" cy="43" r="2.5" fill="#FFFFFF"/>
+                </svg>
+              </span>
+              <span class="photo-opt-name">高压洗地垫</span>
+            </button>
           </div>
           <button class="step-btn" id="btnStep1" type="button">签到并领取便民体验卡</button>
         </div>
@@ -188,9 +252,23 @@
             <span class="step-badge" id="stepBadge3">完成第 2 步开启</span>
           </div>
           <p class="step-text">选择业务展位扫码打卡，送 <strong>6 云朵</strong> 并模拟线索回流至家服 / 研选家。</p>
-          <div class="opt-grid cols-2" id="bizOptGrid">
-            <button type="button" class="opt active teal" data-biz="住这儿·家服清洗">住这儿·家服清洗</button>
-            <button type="button" class="opt" data-biz="研选家免费检测">研选家免费检测</button>
+          <div class="photo-opt-grid cols-2" id="bizOptGrid">
+            <button type="button" class="photo-opt active teal" data-biz="住这儿·家服清洗">
+              <span class="photo-opt-check" aria-hidden="true">✓</span>
+              <span class="photo-opt-img wide">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5B820F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/><circle cx="19" cy="5" r="2.2" fill="#8DC21F" stroke="#fff"/></svg>
+              </span>
+              <span class="photo-opt-name">住这儿·家服清洗</span>
+              <span class="photo-opt-sub">家电拆洗 · 深度保洁</span>
+            </button>
+            <button type="button" class="photo-opt" data-biz="研选家免费检测">
+              <span class="photo-opt-check" aria-hidden="true">✓</span>
+              <span class="photo-opt-img wide teal-bg">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#3F913B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              </span>
+              <span class="photo-opt-name">研选家免费检测</span>
+              <span class="photo-opt-sub">入户排查 · 限 20 户</span>
+            </button>
           </div>
           <input id="leadHouseInput" class="field-input" type="text" value="3栋2单元1201（演示房号）" placeholder="房号（仅演示）" />
           <button class="step-btn locked" id="btnStep3" type="button" disabled>展位打卡（送 6 云朵）</button>

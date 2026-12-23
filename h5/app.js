@@ -223,6 +223,17 @@
       c3.className = 'step-card is-locked'; b3.textContent = '完成第 2 步开启'; btn3.textContent = '展位打卡（送 6 云朵）'; btn3.disabled = true; btn3.className = 'step-btn locked';
     }
 
+    document.querySelectorAll('#freeOptGrid .photo-opt').forEach(function (x) {
+      x.classList.toggle('active', x.getAttribute('data-free') === state.selectedFree);
+      x.classList.toggle('is-locked', state.step1Done && x.getAttribute('data-free') !== state.selectedFree);
+    });
+    document.querySelectorAll('#bizOptGrid .photo-opt').forEach(function (x) {
+      var active = x.getAttribute('data-biz') === state.selectedBiz;
+      x.classList.toggle('active', active);
+      x.classList.toggle('teal', active);
+      x.classList.toggle('is-locked', state.step3Done && !active);
+    });
+
     $('proofStatus').textContent = state.proofDone ? '状态：已核准通过（+50 云朵已入账）' : '状态：待提交';
     $('submitProofBtn').disabled = state.proofDone;
     $('submitProofBtn').textContent = state.proofDone ? '已完成核准领奖' : '上传截图并核准（+50云朵）';
@@ -517,19 +528,21 @@
     });
   };
 
-  // 三步动线选项
-  document.querySelectorAll('#freeOptGrid .opt').forEach(function (b) {
+  // 三步动线选项（已完成后锁定，防止高亮与已领卡不一致）
+  document.querySelectorAll('#freeOptGrid .photo-opt').forEach(function (b) {
     b.onclick = function () {
+      if (state.step1Done) { showToast('已领取体验卡，如需重新选择请到「我的」重置演示数据'); return; }
       state.selectedFree = b.getAttribute('data-free');
-      document.querySelectorAll('#freeOptGrid .opt').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('#freeOptGrid .photo-opt').forEach(function (x) { x.classList.remove('active'); });
       b.classList.add('active');
       saveState(); renderHeaderAndMine();
     };
   });
-  document.querySelectorAll('#bizOptGrid .opt').forEach(function (b) {
+  document.querySelectorAll('#bizOptGrid .photo-opt').forEach(function (b) {
     b.onclick = function () {
+      if (state.step3Done) { showToast('已完成打卡'); return; }
       state.selectedBiz = b.getAttribute('data-biz');
-      document.querySelectorAll('#bizOptGrid .opt').forEach(function (x) { x.classList.remove('active', 'teal'); });
+      document.querySelectorAll('#bizOptGrid .photo-opt').forEach(function (x) { x.classList.remove('active', 'teal'); });
       b.classList.add('active', 'teal');
       saveState();
     };
